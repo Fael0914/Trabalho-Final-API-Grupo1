@@ -4,5 +4,5 @@
 
 * [] Método para enviar email ao cliente - EmailService Jessé
 * [] Classe Produto - Miguel
-* [] Classe Pedido - Isabella
+* [] Classe Pedido, Enum StatusPedido - Isabella
 

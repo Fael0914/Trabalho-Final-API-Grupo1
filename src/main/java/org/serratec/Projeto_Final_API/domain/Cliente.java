@@ -1,4 +1,4 @@
-package org.serratec.Projeto_Final_API.model;
+package org.serratec.Projeto_Final_API.domain;
 
 import java.time.LocalDate;
 

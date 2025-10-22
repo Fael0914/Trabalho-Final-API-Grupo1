@@ -2,6 +2,9 @@ package org.serratec.Projeto_Final_API.service;
 
 import java.util.List;
 import java.util.Optional;
+
+import org.serratec.Projeto_Final_API.exception.NotFoundException;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 import org.serratec.Projeto_Final_API.domain.Cliente;
 import org.serratec.Projeto_Final_API.domain.Endereco;
@@ -29,7 +32,10 @@ public class ClienteService {
     }
 
     public Optional<Cliente> buscarPorId(Long id) {
+        if(clienteRepository.existsById(id)) {
         return clienteRepository.findById(id);
+        }
+        throw new NotFoundException("Id invalido");
     }
 
     public Cliente salvar(Cliente cliente) {
@@ -91,23 +97,22 @@ public class ClienteService {
 
         String cep = cliente.getEndereco().getCep().replaceAll("[^0-9]", "");
         String url = URL_VIACEP + cep + "/json/";
-
-        ResponseEntity<Endereco> response = restTemplate(url, Endereco.class);
-
-        if (response.getBody() == null || response.getBody().getLogradouro() == null) {
-            throw new RuntimeException("CEP inválido ou não encontrado.");
+        ResponseEntity<Endereco> response = null;
+        try {
+            response = restTemplate.getForEntity(url, Endereco.class);
+        }catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("CEP Inválido");
         }
 
         Endereco enderecoViaCep = response.getBody();
+        if (enderecoViaCep == null || enderecoViaCep.getLogradouro() == null) {
+            throw new NotFoundException("CEP inválido ou não encontrado.");
+        }
+
         enderecoViaCep.setCep(cep);
         cliente.setEndereco(enderecoViaCep);
     }
-
-	private ResponseEntity<Endereco> restTemplate(String url, Class<Endereco> class1) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
         }
     
 

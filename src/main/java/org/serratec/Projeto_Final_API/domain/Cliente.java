@@ -9,6 +9,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Cliente {
@@ -17,18 +18,21 @@ public class Cliente {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
-	@ Column
+	@Column
 	@NotBlank(message = "O nome é obrigatório.")
 	private String nome;
 	
 	@Column
+    @Size(min = 11, max = 11, message = "O telefone deve ter 11 digitos")
 	@NotBlank(message = "O telefone é obrigatório.")
 	private String telefone;
-	
-	
+
+    @NotBlank(message = "Email não pode ser vazio")
 	@Column(nullable = false, unique = true)
 	private String email;
-	
+
+    @NotBlank(message = "CPF não pode ser vazio")
+    @Size(min = 11,  max = 11, message = "CPF deve conter 11 caracteres")
 	@Column(nullable = false, unique = true, length = 11)
 	private String cpf;
 	

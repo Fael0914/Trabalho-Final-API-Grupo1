@@ -1,15 +1,18 @@
 package org.serratec.Projeto_Final_API.service;
 
-import org.serratec.Projeto_Final_API.domain.*;
-import org.serratec.Projeto_Final_API.repository.PedidoRepository;
-import org.serratec.Projeto_Final_API.repository.ClienteRepository;
-import org.serratec.Projeto_Final_API.repository.ProdutoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+
+import org.serratec.Projeto_Final_API.domain.Cliente;
+import org.serratec.Projeto_Final_API.domain.ItemPedido;
+import org.serratec.Projeto_Final_API.domain.Pedido;
+import org.serratec.Projeto_Final_API.domain.Produto;
+import org.serratec.Projeto_Final_API.repository.ClienteRepository;
+import org.serratec.Projeto_Final_API.repository.PedidoRepository;
+import org.serratec.Projeto_Final_API.repository.ProdutoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 @Service
 public class PedidoService {

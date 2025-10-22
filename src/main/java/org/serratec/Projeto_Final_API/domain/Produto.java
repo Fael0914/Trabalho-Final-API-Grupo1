@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+import java.math.BigDecimal;
+
 @Entity
 public class Produto {
 
@@ -35,7 +37,7 @@ public class Produto {
     public void setNome(String nome) {
         this.nome = nome;
     }
-    public Double getPreco() {
+    public BigDecimal getPreco() {
         return preco;
     }
     public void setPreco(Double preco) {

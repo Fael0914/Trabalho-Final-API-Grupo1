@@ -4,8 +4,6 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-import java.math.BigDecimal;
-
 @Entity
 public class Produto {
 
@@ -37,7 +35,7 @@ public class Produto {
     public void setNome(String nome) {
         this.nome = nome;
     }
-    public @NotNull(message = "O preço é obrigatório.") Double getPreco() {
+    public Double getPreco() {
         return preco;
     }
     public void setPreco(Double preco) {
@@ -55,4 +53,5 @@ public class Produto {
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
     }
+
 }

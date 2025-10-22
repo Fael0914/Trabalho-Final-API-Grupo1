@@ -1,0 +1,51 @@
+package org.serratec.Projeto_Final_API.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+public class ProdutoRequestDTO {
+    @NotBlank(message = "O nome não pode estar em branco.")
+    private String nome;
+
+    private String descricao;
+
+    @NotNull(message = "O preço não pode ser nulo.")
+    @Positive(message = "O preço deve ser um valor positivo.")
+    private Double preco;
+
+    @NotNull(message = "O ID da categoria não pode ser nulo.")
+    private Long idCategoria;
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public Double getPreco() {
+        return preco;
+    }
+
+    public void setPreco(Double preco) {
+        this.preco = preco;
+    }
+
+    public Long getIdCategoria() {
+        return idCategoria;
+    }
+
+    public void setIdCategoria(Long idCategoria) {
+        this.idCategoria = idCategoria;
+    }
+}

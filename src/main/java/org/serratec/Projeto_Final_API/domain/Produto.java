@@ -1,8 +1,10 @@
-package org.serratec.Projeto_Final_API.model;
+package org.serratec.Projeto_Final_API.domain;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
 
 @Entity
 public class Produto {
@@ -20,7 +22,7 @@ public class Produto {
     private String descricao;
 
     @ManyToOne
-    @JoinColumn(name = "categoria_id")
+    @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 
     public Long getId() {
@@ -35,7 +37,7 @@ public class Produto {
     public void setNome(String nome) {
         this.nome = nome;
     }
-    public Double getPreco() {
+    public @NotNull(message = "O preço é obrigatório.") Double getPreco() {
         return preco;
     }
     public void setPreco(Double preco) {
@@ -53,5 +55,4 @@ public class Produto {
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
     }
-
 }

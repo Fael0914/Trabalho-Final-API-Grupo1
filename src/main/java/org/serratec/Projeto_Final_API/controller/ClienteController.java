@@ -1,9 +1,9 @@
 package org.serratec.Projeto_Final_API.controller;
 
-
 import java.util.List;
 
-import org.serratec.Projeto_Final_API.model.Cliente;
+import jakarta.validation.Valid;
+import org.serratec.Projeto_Final_API.domain.Cliente;
 import org.serratec.Projeto_Final_API.service.ClienteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -39,14 +39,14 @@ public class ClienteController {
 
     // ✅ POST – Cadastrar novo cliente
     @PostMapping
-    public ResponseEntity<Cliente> salvar(@RequestBody Cliente cliente) {
+    public ResponseEntity<Cliente> salvar(@RequestBody @Valid Cliente cliente) {
         Cliente novoCliente = clienteService.salvar(cliente);
         return ResponseEntity.ok(novoCliente);
     }
 
     // ✅ PUT – Atualizar cliente existente
     @PutMapping("/{id}")
-    public ResponseEntity<Cliente> atualizar(@PathVariable Long id, @RequestBody Cliente clienteAtualizado) {
+    public ResponseEntity<Cliente> atualizar(@PathVariable Long id, @RequestBody @Valid Cliente clienteAtualizado) {
         Cliente cliente = clienteService.atualizar(id, clienteAtualizado);
         return ResponseEntity.ok(cliente);
     }

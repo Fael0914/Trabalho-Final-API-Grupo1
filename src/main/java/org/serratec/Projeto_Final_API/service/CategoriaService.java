@@ -1,7 +1,7 @@
 package org.serratec.Projeto_Final_API.service;
 
 import jakarta.transaction.Transactional;
-import org.serratec.Projeto_Final_API.model.Categoria;
+import org.serratec.Projeto_Final_API.domain.Categoria;
 import org.serratec.Projeto_Final_API.repository.CategoriaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

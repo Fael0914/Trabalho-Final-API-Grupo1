@@ -1,8 +1,6 @@
 package org.serratec.Projeto_Final_API.repository;
 
-import java.util.Optional;
-
-import org.serratec.Projeto_Final_API.model.Cliente;
+import org.serratec.Projeto_Final_API.domain.Cliente;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

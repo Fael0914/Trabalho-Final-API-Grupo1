@@ -1,6 +1,5 @@
 package org.serratec.Projeto_Final_API.controller;
 
-
 import java.util.List;
 
 import jakarta.validation.Valid;

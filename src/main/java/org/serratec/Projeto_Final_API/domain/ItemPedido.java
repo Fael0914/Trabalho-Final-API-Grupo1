@@ -1,7 +1,7 @@
-package org.serratec.Projeto_Final_API.model;
-
+package org.serratec.Projeto_Final_API.domain;
 
 import jakarta.persistence.*;
+import org.serratec.Projeto_Final_API.domain.Pedido;
 
 import java.math.BigDecimal;
 

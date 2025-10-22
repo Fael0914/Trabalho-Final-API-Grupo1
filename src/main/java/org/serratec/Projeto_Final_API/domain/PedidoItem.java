@@ -15,7 +15,7 @@ public class PedidoItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    private BigDecimal valorVenda;
+    private Double valorVenda;
     
     private BigDecimal desconto;
     
@@ -34,12 +34,12 @@ public class PedidoItem {
 		super();
 	}
 
-	public BigDecimal getValorVenda() {
+	public Double getValorVenda() {
 		return valorVenda;
 	}
 
-	public void setValorVenda(BigDecimal valorVenda) {
-		this.valorVenda = valorVenda;
+	public void setValorVenda(Double double1) {
+		this.valorVenda = double1;
 	}
 
 	public BigDecimal getDesconto() {

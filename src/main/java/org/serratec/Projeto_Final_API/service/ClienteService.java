@@ -2,14 +2,13 @@ package org.serratec.Projeto_Final_API.service;
 
 import java.util.List;
 import java.util.Optional;
-
+import org.springframework.web.client.RestTemplate;
 import org.serratec.Projeto_Final_API.domain.Cliente;
 import org.serratec.Projeto_Final_API.domain.Endereco;
 import org.serratec.Projeto_Final_API.repository.ClienteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 
 @Service
 public class ClienteService {
@@ -18,9 +17,12 @@ public class ClienteService {
     private ClienteRepository clienteRepository;
 
     @Autowired
-    private EmailService emailService; // 👈 injetando o serviço de e-mail
+    private EmailService emailService; //  injetando o serviço de e-mail
 
     private static final String URL_VIACEP = "https://viacep.com.br/ws/";
+    
+    @Autowired
+    private RestTemplate restTemplate;
 
     public List<Cliente> listarTodos() {
         return clienteRepository.findAll();
@@ -42,7 +44,7 @@ public class ClienteService {
         preencherEnderecoViaCep(cliente);
         Cliente salvo = clienteRepository.save(cliente);
 
-        // ✉️ Envia e-mail após cadastro
+        //  Envia e-mail após cadastro
         emailService.enviarEmail(
             salvo.getEmail(),
             "Cadastro realizado com sucesso",
@@ -65,7 +67,7 @@ public class ClienteService {
         preencherEnderecoViaCep(clienteExistente);
         Cliente atualizado = clienteRepository.save(clienteExistente);
 
-        // ✉️ Envia e-mail após atualização
+        //  Envia e-mail após atualização
         emailService.enviarEmail(
             atualizado.getEmail(),
             "Cadastro atualizado",
@@ -87,32 +89,26 @@ public class ClienteService {
             throw new RuntimeException("CEP não informado.");
         }
 
-        String cep = cliente.getEndereco().getCep();
+        String cep = cliente.getEndereco().getCep().replaceAll("[^0-9]", "");
         String url = URL_VIACEP + cep + "/json/";
 
-        RestTemplate restTemplate = new RestTemplate();
-        ResponseEntity<EnderecoResponse> response = restTemplate.getForEntity(url, EnderecoResponse.class);
+        ResponseEntity<Endereco> response = restTemplate(url, Endereco.class);
 
-        if (response.getBody() != null) {
-            Endereco endereco = new Endereco();
-            endereco.setCep(cep);
-            endereco.setLogradouro(response.getBody().getLogradouro());
-            endereco.setBairro(response.getBody().getBairro());
-            endereco.setLocalidade(response.getBody().getLocalidade());
-            endereco.setUf(response.getBody().getUf());
-            cliente.setEndereco(endereco);
+        if (response.getBody() == null || response.getBody().getLogradouro() == null) {
+            throw new RuntimeException("CEP inválido ou não encontrado.");
         }
+
+        Endereco enderecoViaCep = response.getBody();
+        enderecoViaCep.setCep(cep);
+        cliente.setEndereco(enderecoViaCep);
     }
 
-    private static class EnderecoResponse {
-        private String logradouro;
-        private String bairro;
-        private String localidade;
-        private String uf;
+	private ResponseEntity<Endereco> restTemplate(String url, Class<Endereco> class1) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
-        public String getLogradouro() { return logradouro; }
-        public String getBairro() { return bairro; }
-        public String getLocalidade() { return localidade; }
-        public String getUf() { return uf; }
-    }
-}
+        }
+    
+
+   

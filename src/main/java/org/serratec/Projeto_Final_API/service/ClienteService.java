@@ -3,8 +3,8 @@ package org.serratec.Projeto_Final_API.service;
 import java.util.List;
 import java.util.Optional;
 
-import org.serratec.Projeto_Final_API.model.Cliente;
-import org.serratec.Projeto_Final_API.model.Endereco;
+import org.serratec.Projeto_Final_API.domain.Cliente;
+import org.serratec.Projeto_Final_API.domain.Endereco;
 import org.serratec.Projeto_Final_API.repository.ClienteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

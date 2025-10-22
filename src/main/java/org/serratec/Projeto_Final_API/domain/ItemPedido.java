@@ -1,42 +1,50 @@
 package org.serratec.Projeto_Final_API.domain;
 
-
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
 public class ItemPedido {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
-    //mtos itens podem estar em um unico pedido
-    @ManyToOne
-    private Pedido pedido;
+	// mtos itens podem estar em um unico pedido
+	@ManyToOne
+	private Pedido pedido;
 
-    //mtos itens podem estar relacionados a um produto igual
-    @ManyToOne
-    private Produto produto;
+	// mtos itens podem estar relacionados a um produto igual
+	@ManyToOne
+	private Produto produto;
 
-    @Column(nullable = false)
-    private Integer quantidade;
+	@Column(nullable = false)
+	private Integer quantidade;
 
-    @Column(name = "valor_venda", nullable = false)
-    private Double valorVenda;
+	@Column(name = "valor_venda", nullable = false)
+	private Double valorVenda;
 
-    private BigDecimal desconto;
+	private BigDecimal desconto;
 
-    public ItemPedido() {
-    }
+	public BigDecimal getSubtotal() {
+		BigDecimal valor = valorVenda != null ? BigDecimal.valueOf(valorVenda) : BigDecimal.ZERO;
+		int qtd = quantidade != null ? quantidade : 0;
+		BigDecimal desc = desconto != null ? desconto : BigDecimal.ZERO;
 
-    public Long getId() {
-        return id;
-    }
+		return valor.multiply(BigDecimal.valueOf(qtd)).subtract(desc);
+	}
+	
 
-    public Produto getProduto() {
-        return produto;
-    }
+	public ItemPedido() {
+	}
+
+	public Long getId() {
+		return id;
+	}
+
+	public Produto getProduto() {
+		return produto;
+	}
 
 	public Pedido getPedido() {
 		return pedido;
@@ -53,8 +61,6 @@ public class ItemPedido {
 	public void setQuantidade(Integer quantidade) {
 		this.quantidade = quantidade;
 	}
-
-	
 
 	public Double getValorVenda() {
 		return valorVenda;
@@ -79,6 +85,5 @@ public class ItemPedido {
 	public void setProduto(Produto produto) {
 		this.produto = produto;
 	}
-
 
 }

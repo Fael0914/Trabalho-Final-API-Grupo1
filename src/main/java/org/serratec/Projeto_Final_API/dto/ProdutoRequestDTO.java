@@ -17,7 +17,18 @@ public class ProdutoRequestDTO {
     @NotNull(message = "O ID da categoria não pode ser nulo.")
     private Long idCategoria;
 
-    public String getNome() {
+	private String url;
+	
+	
+    public String getUrl() {
+		return url;
+	}
+
+	public void setUrl(String url) {
+		this.url = url;
+	}
+
+	public String getNome() {
         return nome;
     }
 

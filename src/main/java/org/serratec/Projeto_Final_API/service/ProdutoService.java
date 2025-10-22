@@ -2,18 +2,23 @@ package org.serratec.Projeto_Final_API.service;
 
 import org.serratec.Projeto_Final_API.domain.Categoria;
 import org.serratec.Projeto_Final_API.domain.Produto;
+import org.serratec.Projeto_Final_API.dto.CategoriaResponseDTO;
 import org.serratec.Projeto_Final_API.dto.ProdutoRequestDTO;
 import org.serratec.Projeto_Final_API.dto.ProdutoResponseDTO;
 import org.serratec.Projeto_Final_API.exception.NotFoundException;
 import org.serratec.Projeto_Final_API.repository.CategoriaRepository;
 import org.serratec.Projeto_Final_API.repository.ProdutoRepository;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.io.IOException;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class ProdutoService {
@@ -23,7 +28,33 @@ public class ProdutoService {
 
     @Autowired
     private CategoriaRepository categoriaRepository;
+    
+    @Autowired
+    private FotoService fotoService;
 
+    
+    public ProdutoResponseDTO adicionarImagemUri(Produto produto) {
+		URI uri = ServletUriComponentsBuilder
+				.fromCurrentRequest()
+				.path("/{id}/foto")
+				.buildAndExpand(produto.getId())
+				.toUri();
+		
+		ProdutoResponseDTO dto = new ProdutoResponseDTO();
+	    dto.setNome(produto.getNome());
+	    dto.setDescricao(produto.getDescricao());
+	    dto.setPreco(produto.getPreco());
+
+	    if (produto.getCategoria() != null) {
+	        dto.setCategoria(new CategoriaResponseDTO(
+	                produto.getCategoria().getId(),
+	                produto.getCategoria().getNome()
+	        ));
+	    }
+
+	    dto.setUrl(uri.toString());
+	    return dto;
+	}
     public List<ProdutoResponseDTO> listarTodos() {
         List<Produto> produtos = produtoRepository.findAll();
 
@@ -86,4 +117,12 @@ public class ProdutoService {
         ProdutoResponseDTO produtoResponseDTO = new ProdutoResponseDTO(produto);
         return produtoResponseDTO;
     }
+    
+  
+	
+	public   ProdutoResponseDTO inserir(Produto produto, MultipartFile file) throws IOException {
+		produto = produtoRepository.save(produto);
+		fotoService.inserir(produto, file);
+		return adicionarImagemUri(produto);
+	}
 }

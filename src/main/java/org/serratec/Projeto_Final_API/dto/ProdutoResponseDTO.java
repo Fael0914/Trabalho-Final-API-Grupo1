@@ -9,6 +9,8 @@ public class ProdutoResponseDTO {
     private String descricao;
     private Double preco;
     private CategoriaResponseDTO categoria; // Exibe o objeto Categoria
+    private String url;
+
 
     // Construtor que facilita o mapeamento da Entidade para o DTO
     public ProdutoResponseDTO(Produto produto) {
@@ -22,6 +24,15 @@ public class ProdutoResponseDTO {
                     produto.getCategoria().getNome()
             );
         }
+        
+    }
+    public String getUrl() {
+		return url;
+	}
+	public void setUrl(String url) {
+		this.url = url;
+	}
+	public ProdutoResponseDTO() {
     }
 
     public Long getId() {

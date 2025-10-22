@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.transaction.Transactional;
+
 @RestController
 @RequestMapping("/itemPedido")
 public class ItemPedidoController {
@@ -32,11 +34,13 @@ public class ItemPedidoController {
 	}
 
 	@PostMapping
+	@Transactional
 	public ResponseEntity<ItemPedidoReponseDTO> adicionarItem(@RequestBody ItemPedidoReponseDTO dto) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(itemPedidoService.adicionarItem(dto));
 	}
 
 	@PutMapping("/{id}")
+	@Transactional
 	public ResponseEntity<ItemPedidoReponseDTO> atualizarItem(@PathVariable Long id,
 			@RequestBody ItemPedidoReponseDTO dto) {
 		return ResponseEntity.ok(itemPedidoService.atualizarItem(id, dto));

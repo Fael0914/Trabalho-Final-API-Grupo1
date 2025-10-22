@@ -29,8 +29,6 @@ public class ProdutoController {
 
     @PostMapping
     public ResponseEntity<ProdutoResponseDTO> salvar(@RequestBody @Valid ProdutoRequestDTO produtoRequestDTO) {
-        // Se a validação falhar, o @ControllerAdvice tratará o erro
-        // e este código nem será executado.
         ProdutoResponseDTO produtoSalvo = produtoService.salvar(produtoRequestDTO);
         return ResponseEntity.ok(produtoSalvo);
     }

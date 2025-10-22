@@ -39,14 +39,14 @@ public class ClienteController {
 
     //  POST – Cadastrar novo cliente
     @PostMapping
-    public ResponseEntity<Cliente> salvar(@RequestBody @Valid Cliente cliente) {
+    public ResponseEntity<Cliente> salvar(@Valid @RequestBody Cliente cliente) {
         Cliente novoCliente = clienteService.salvar(cliente);
         return ResponseEntity.ok(novoCliente);
     }
 
     //  PUT – Atualizar cliente existente
     @PutMapping("/{id}")
-    public ResponseEntity<Cliente> atualizar(@PathVariable Long id, @RequestBody @Valid Cliente clienteAtualizado) {
+    public ResponseEntity<Cliente> atualizar(@PathVariable Long id, @Valid @RequestBody Cliente clienteAtualizado) {
         Cliente cliente = clienteService.atualizar(id, clienteAtualizado);
         return ResponseEntity.ok(cliente);
     }

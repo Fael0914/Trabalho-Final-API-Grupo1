@@ -22,7 +22,7 @@ public class Pedido {
     private StatusPedido status;
 
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<PedidoItem> itens;
+    private List<ItemPedido> itens;
 
     public Long getId() {
         return id;
@@ -56,11 +56,11 @@ public class Pedido {
         this.status = status;
     }
 
-    public List<PedidoItem> getItens() {
+    public List<ItemPedido> getItens() {
         return itens;
     }
 
-    public void setItens(List<PedidoItem> itens) {
+    public void setItens(List<ItemPedido> itens) {
         this.itens = itens;
     }
 }

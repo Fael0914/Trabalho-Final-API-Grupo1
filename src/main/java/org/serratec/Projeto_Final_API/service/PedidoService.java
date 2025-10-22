@@ -38,7 +38,7 @@ public class PedidoService {
         pedido.setCliente(cliente);
         pedido.setDataCriacao(LocalDateTime.now());
         if (pedido.getItens() != null) {
-            for (PedidoItem item : pedido.getItens()) {
+            for (ItemPedido item : pedido.getItens()) {
                 Produto produto = produtoRepository.findById(item.getProduto().getId())
                         .orElseThrow(() -> new RuntimeException("Produto não encontrado: " + item.getProduto().getId()));
                 item.setProduto(produto);
@@ -59,7 +59,7 @@ public class PedidoService {
         }
         if (pedidoAtualizado.getItens() != null) {
             pedido.getItens().clear();
-            for (PedidoItem item : pedidoAtualizado.getItens()) {
+            for (ItemPedido item : pedidoAtualizado.getItens()) {
                 Produto produto = produtoRepository.findById(item.getProduto().getId())
                         .orElseThrow(() -> new RuntimeException("Produto não encontrado: " + item.getProduto().getId()));
                 item.setProduto(produto);

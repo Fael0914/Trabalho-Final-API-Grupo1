@@ -1,11 +1,10 @@
 package org.serratec.Projeto_Final_API.domain;
 
 
-
 import jakarta.persistence.*;
-
 import java.math.BigDecimal;
 
+@Entity
 public class ItemPedido {
 
     @Id
@@ -20,10 +19,11 @@ public class ItemPedido {
     @ManyToOne
     private Produto produto;
 
+    @Column(nullable = false)
     private Integer quantidade;
 
-    @Column(name = "valor_venda")
-    private BigDecimal valorVenda;
+    @Column(name = "valor_venda", nullable = false)
+    private Double valorVenda;
 
     private BigDecimal desconto;
 
@@ -54,11 +54,13 @@ public class ItemPedido {
 		this.quantidade = quantidade;
 	}
 
-	public BigDecimal getValorVenda() {
+	
+
+	public Double getValorVenda() {
 		return valorVenda;
 	}
 
-	public void setValorVenda(BigDecimal valorVenda) {
+	public void setValorVenda(Double valorVenda) {
 		this.valorVenda = valorVenda;
 	}
 

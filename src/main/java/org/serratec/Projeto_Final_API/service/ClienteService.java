@@ -1,6 +1,5 @@
 package org.serratec.Projeto_Final_API.service;
 
-
 import java.util.List;
 import java.util.Optional;
 
@@ -18,19 +17,19 @@ public class ClienteService {
     @Autowired
     private ClienteRepository clienteRepository;
 
+    @Autowired
+    private EmailService emailService; // 👈 injetando o serviço de e-mail
+
     private static final String URL_VIACEP = "https://viacep.com.br/ws/";
 
-    // ✅ Listar todos os clientes
     public List<Cliente> listarTodos() {
         return clienteRepository.findAll();
     }
 
-    // ✅ Buscar cliente por ID
     public Optional<Cliente> buscarPorId(Long id) {
         return clienteRepository.findById(id);
     }
 
-    // ✅ Salvar cliente (com validação e consulta ViaCEP)
     public Cliente salvar(Cliente cliente) {
         if (clienteRepository.existsByCpf(cliente.getCpf())) {
             throw new RuntimeException("CPF já cadastrado.");
@@ -41,10 +40,18 @@ public class ClienteService {
         }
 
         preencherEnderecoViaCep(cliente);
-        return clienteRepository.save(cliente);
+        Cliente salvo = clienteRepository.save(cliente);
+
+        // ✉️ Envia e-mail após cadastro
+        emailService.enviarEmail(
+            salvo.getEmail(),
+            "Cadastro realizado com sucesso",
+            "Olá " + salvo.getNome() + ",\n\nSeu cadastro foi realizado com sucesso!"
+        );
+
+        return salvo;
     }
 
-    // ✅ Atualizar cliente existente
     public Cliente atualizar(Long id, Cliente clienteAtualizado) {
         Cliente clienteExistente = clienteRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado."));
@@ -56,11 +63,18 @@ public class ClienteService {
         clienteExistente.setEndereco(clienteAtualizado.getEndereco());
 
         preencherEnderecoViaCep(clienteExistente);
+        Cliente atualizado = clienteRepository.save(clienteExistente);
 
-        return clienteRepository.save(clienteExistente);
+        // ✉️ Envia e-mail após atualização
+        emailService.enviarEmail(
+            atualizado.getEmail(),
+            "Cadastro atualizado",
+            "Olá " + atualizado.getNome() + ",\n\nSeus dados foram atualizados com sucesso!"
+        );
+
+        return atualizado;
     }
 
-    // ✅ Deletar cliente
     public void deletar(Long id) {
         if (!clienteRepository.existsById(id)) {
             throw new RuntimeException("Cliente não encontrado para exclusão.");
@@ -68,7 +82,6 @@ public class ClienteService {
         clienteRepository.deleteById(id);
     }
 
-    // ✅ Método auxiliar – consulta ViaCEP e preenche endereço automaticamente
     private void preencherEnderecoViaCep(Cliente cliente) {
         if (cliente.getEndereco() == null || cliente.getEndereco().getCep() == null) {
             throw new RuntimeException("CEP não informado.");
@@ -91,7 +104,6 @@ public class ClienteService {
         }
     }
 
-    // ✅ Classe auxiliar interna – representa o retorno do ViaCEP
     private static class EnderecoResponse {
         private String logradouro;
         private String bairro;

@@ -1,6 +1,12 @@
 package org.serratec.Projeto_Final_API.domain;
 
-import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class PedidoItem {
@@ -8,67 +14,72 @@ public class PedidoItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @ManyToOne(optional = false)
-    private Pedido pedido;
-
-    @ManyToOne(optional = false)
-    private Produto produto;
-
-    @Column
+    
+    private BigDecimal valorVenda;
+    
+    private BigDecimal desconto;
+    
     private Integer quantidade;
 
-    @Column
-    private Double desconto;
+    //mtos itens podem estar em um unico pedido
+    @ManyToOne
+    private Pedido pedido;
 
-    @Column
-    private Double valorVenda;
+    //mtos itens podem estar relacionados a um produto igual
+    @ManyToOne
+    private Produto produto;
 
-    public Long getId() {
-        return id;
-    }
+    
+	public PedidoItem() {
+		super();
+	}
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+	public BigDecimal getValorVenda() {
+		return valorVenda;
+	}
 
-    public Pedido getPedido() {
-        return pedido;
-    }
+	public void setValorVenda(BigDecimal valorVenda) {
+		this.valorVenda = valorVenda;
+	}
 
-    public void setPedido(Pedido pedido) {
-        this.pedido = pedido;
-    }
+	public BigDecimal getDesconto() {
+		return desconto;
+	}
 
-    public Produto getProduto() {
-        return produto;
-    }
+	public void setDesconto(BigDecimal desconto) {
+		this.desconto = desconto;
+	}
 
-    public void setProduto(Produto produto) {
-        this.produto = produto;
-    }
+	public Integer getQuantidade() {
+		return quantidade;
+	}
 
-    public Integer getQuantidade() {
-        return quantidade;
-    }
+	public void setQuantidade(Integer quantidade) {
+		this.quantidade = quantidade;
+	}
 
-    public void setQuantidade(Integer quantidade) {
-        this.quantidade = quantidade;
-    }
+	public Long getId() {
+		return id;
+	}
 
-    public Double getDesconto() {
-        return desconto;
-    }
+	public void setId(Long id) {
+		this.id = id;
+	}
 
-    public void setDesconto(Double desconto) {
-        this.desconto = desconto;
-    }
+	public Pedido getPedido() {
+		return pedido;
+	}
 
-    public Double getValorVenda() {
-        return valorVenda;
-    }
+	public void setPedido(Pedido pedido) {
+		this.pedido = pedido;
+	}
 
-    public void setValorVenda(Double valorVenda) {
-        this.valorVenda = valorVenda;
-    }
+	public Produto getProduto() {
+		return produto;
+	}
+
+	public void setProduto(Produto produto) {
+		this.produto = produto;
+	}
+
 }

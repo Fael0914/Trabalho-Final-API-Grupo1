@@ -1,4 +1,4 @@
-package org.serratec.Projeto_Final_API.model;
+package org.serratec.Projeto_Final_API.domain;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -20,7 +20,7 @@ public class Produto {
     private String descricao;
 
     @ManyToOne
-    @JoinColumn(name = "categoria_id")
+    @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 
     public Long getId() {

@@ -31,5 +31,20 @@ public class ItemPedidoController {
 		return ResponseEntity.ok(itemPedidoService.getItensByPedido(pedidoId));
 	}
 
-	
+	@PostMapping
+	public ResponseEntity<ItemPedidoReponseDTO> adicionarItem(@RequestBody ItemPedidoReponseDTO dto) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(itemPedidoService.adicionarItem(dto));
+	}
+
+	@PutMapping("/{id}")
+	public ResponseEntity<ItemPedidoReponseDTO> atualizarItem(@PathVariable Long id,
+			@RequestBody ItemPedidoReponseDTO dto) {
+		return ResponseEntity.ok(itemPedidoService.atualizarItem(id, dto));
+	}
+
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> removerItem(@PathVariable Long id) {
+		itemPedidoService.removerItem(id);
+		return ResponseEntity.noContent().build();
+	}
 }

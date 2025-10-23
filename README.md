@@ -6,7 +6,7 @@
 * [X] Classe Produto - Miguel
 * [X] Classe Pedido, Enum StatusPedido - Isabella
 * [ ] Swagger - Thais Nubia
-* [ ] 
+
 
   FALTAM:
 

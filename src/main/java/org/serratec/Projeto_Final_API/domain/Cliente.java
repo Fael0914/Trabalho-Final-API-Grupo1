@@ -3,8 +3,15 @@ package org.serratec.Projeto_Final_API.domain;
 import java.time.LocalDate;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -42,7 +49,9 @@ public class Cliente {
 	
 	private LocalDate dataCadastro = LocalDate.now();
 	
-	
+	@OneToOne(mappedBy = "cliente")
+    @JsonIgnoreProperties("cliente")
+    private ListaDeDesejos listaDeDesejos;
 	
 	public Cliente () {} // construtor vazio, necessário pelo JPA
 
@@ -103,6 +112,14 @@ public class Cliente {
 
 	public void setDataCadastro(LocalDate dataCadastro) {
 		this.dataCadastro = dataCadastro;
+	}
+
+	public ListaDeDesejos getListaDeDesejos() {
+		return listaDeDesejos;
+	}
+
+	public void setListaDeDesejos(ListaDeDesejos listaDeDesejos) {
+		this.listaDeDesejos = listaDeDesejos;
 	}
 	
 	

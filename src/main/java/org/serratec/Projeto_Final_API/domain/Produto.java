@@ -1,5 +1,9 @@
 package org.serratec.Projeto_Final_API.domain;
 
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -19,8 +23,18 @@ public class Produto {
 
     @NotBlank(message = "Descriçao não pode ser vazio")
     private String descricao;
+    
+    @ManyToMany(mappedBy = "produtos")
+    @JsonIgnoreProperties("produtos")
+    private List<ListaDeDesejos> listasDeDesejos;
 
-    @ManyToOne
+    public List<ListaDeDesejos> getListasDeDesejos() {
+		return listasDeDesejos;
+	}
+	public void setListasDeDesejos(List<ListaDeDesejos> listasDeDesejos) {
+		this.listasDeDesejos = listasDeDesejos;
+	}
+	@ManyToOne
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 

@@ -125,4 +125,6 @@ public class ProdutoService {
 		fotoService.inserir(produto, file);
 		return adicionarImagemUri(produto);
 	}
-}
+	
+	}
+

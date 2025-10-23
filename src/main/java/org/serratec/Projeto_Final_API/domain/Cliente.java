@@ -1,6 +1,7 @@
 package org.serratec.Projeto_Final_API.domain;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -38,8 +39,10 @@ public class Cliente {
     @Size(min = 11,  max = 11, message = "CPF deve conter 11 caracteres")
 	@Column(nullable = false, unique = true, length = 11)
 	private String cpf;
-	
 
+    @OneToMany(mappedBy = "cliente")
+    @JsonIgnore
+    private List<Pedido> pedidos;
 	
 	@Embedded
 	private Endereco endereco;

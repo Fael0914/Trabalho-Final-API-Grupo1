@@ -55,7 +55,7 @@ public class ProdutoController {
     		@RequestPart ("file") MultipartFile file) throws IOException  {
         // Se a validação falhar, o @ControllerAdvice tratará o erro
         // e este código nem será executado.
-        ProdutoResponseDTO produtoSalvo = produtoService.salvar(produtoRequestDTO);
+        ProdutoResponseDTO produtoSalvo = produtoService.salvar(produtoRequestDTO, file);
         return ResponseEntity.ok(produtoSalvo);
     }
 

@@ -8,6 +8,7 @@ public class ProdutoRequestDTO {
     @NotBlank(message = "O nome não pode estar em branco.")
     private String nome;
 
+    @NotBlank(message = "Descriçao não pode ser vazio")
     private String descricao;
 
     @NotNull(message = "O preço não pode ser nulo.")

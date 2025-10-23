@@ -1,5 +1,6 @@
 package org.serratec.Projeto_Final_API.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import java.util.List;
@@ -16,6 +17,7 @@ public class Categoria {
     private String descricao;
 
     @OneToMany(mappedBy = "categoria")
+    @JsonIgnore
     private List<Produto> produtos;
 
     public Categoria() {}

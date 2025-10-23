@@ -17,6 +17,7 @@ public class Produto {
     @NotNull(message = "O preço é obrigatório.")
     private Double preco;
 
+    @NotBlank(message = "Descriçao não pode ser vazio")
     private String descricao;
 
     @ManyToOne

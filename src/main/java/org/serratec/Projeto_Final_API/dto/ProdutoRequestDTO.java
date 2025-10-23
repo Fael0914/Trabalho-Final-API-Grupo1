@@ -1,5 +1,6 @@
 package org.serratec.Projeto_Final_API.dto;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -22,6 +23,16 @@ public class ProdutoRequestDTO {
     @NotNull(message = "O ID da categoria não pode ser nulo.")
     @Positive(message = "O id da Categoria não pode ser negativo.")
     private Long idCategoria;
+
+    @Min(value = 0, message = "Quantidade em estoque não pode ser negativa")
+    private Integer quantidadeEstoque;
+
+    public Integer getQuantidadeEstoque() {
+        return quantidadeEstoque;
+    }
+    public void setQuantidadeEstoque(Integer quantidadeEstoque) {
+        this.quantidadeEstoque = quantidadeEstoque;
+    }
 
 	public String getNome() {
         return nome;

@@ -10,6 +10,7 @@ public class ProdutoResponseDTO {
     private String url;
     private Long quantidade;
     private CategoriaResponseDTO categoria;
+    private Integer quantidadeEstoque;
 
 
     public ProdutoResponseDTO(Produto produto) {
@@ -83,4 +84,12 @@ public class ProdutoResponseDTO {
     public void setCategoria(CategoriaResponseDTO categoria) {
         this.categoria = categoria;
     }
+
+    public Integer getQuantidadeEstoque() {
+        return quantidadeEstoque;
+    }
+    public void setQuantidadeEstoque(Integer quantidadeEstoque) {
+        this.quantidadeEstoque = quantidadeEstoque;
+    }
+
 }

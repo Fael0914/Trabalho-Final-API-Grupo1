@@ -1,22 +1,11 @@
 package org.serratec.Projeto_Final_API.dto;
 
 public class CategoriaResponseDTO {
-    private Long id;
     private String nome;
 
     public CategoriaResponseDTO(Long id, String nome) {
-        this.id = id;
         this.nome = nome;
     }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public String getNome() {
         return nome;
     }

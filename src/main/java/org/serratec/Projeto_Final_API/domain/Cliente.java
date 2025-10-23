@@ -1,13 +1,10 @@
 package org.serratec.Projeto_Final_API.domain;
 
 import java.time.LocalDate;
+import java.util.List;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -35,8 +32,10 @@ public class Cliente {
     @Size(min = 11,  max = 11, message = "CPF deve conter 11 caracteres")
 	@Column(nullable = false, unique = true, length = 11)
 	private String cpf;
-	
 
+    @OneToMany(mappedBy = "cliente")
+    @JsonIgnore
+    private List<Pedido> pedidos;
 	
 	@Embedded
 	private Endereco endereco;

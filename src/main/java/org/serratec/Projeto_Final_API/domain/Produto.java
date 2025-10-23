@@ -28,12 +28,12 @@ public class Produto {
     @JsonIgnoreProperties("produtos")
     private List<ListaDeDesejos> listasDeDesejos;
 
-    public List<ListaDeDesejos> getListasDeDesejos() {
-		return listasDeDesejos;
-	}
-	public void setListasDeDesejos(List<ListaDeDesejos> listasDeDesejos) {
-		this.listasDeDesejos = listasDeDesejos;
-	}
+    @Column
+    private String url;
+
+    @Column
+    private Long quantidade;
+
 	@ManyToOne
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
@@ -61,6 +61,24 @@ public class Produto {
     }
     public void setDescricao(String descricao) {
         this.descricao = descricao;
+    }
+    public List<ListaDeDesejos> getListasDeDesejos() {
+		return listasDeDesejos;
+	}
+    public void setListasDeDesejos(List<ListaDeDesejos> listasDeDesejos) {
+		this.listasDeDesejos = listasDeDesejos;
+	}
+    public String getUrl() {
+        return url;
+    }
+    public void setUrl(String url) {
+        this.url = url;
+    }
+    public Long getQuantidade() {
+        return quantidade;
+    }
+    public void setQuantidade(Long quantidade) {
+        this.quantidade = quantidade;
     }
     public Categoria getCategoria() {
         return categoria;

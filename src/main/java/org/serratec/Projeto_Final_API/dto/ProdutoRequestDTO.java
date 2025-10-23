@@ -15,19 +15,13 @@ public class ProdutoRequestDTO {
     @Positive(message = "O preço deve ser um valor positivo.")
     private Double preco;
 
+    @NotNull(message = "A quantidade não pode ser nula.")
+    @Positive(message = "A quantidade não pode ser negativa.")
+    private Long quantidade;
+
     @NotNull(message = "O ID da categoria não pode ser nulo.")
+    @Positive(message = "O id da Categoria não pode ser negativo.")
     private Long idCategoria;
-
-	private String url;
-	
-	
-    public String getUrl() {
-		return url;
-	}
-
-	public void setUrl(String url) {
-		this.url = url;
-	}
 
 	public String getNome() {
         return nome;
@@ -51,6 +45,14 @@ public class ProdutoRequestDTO {
 
     public void setPreco(Double preco) {
         this.preco = preco;
+    }
+
+    public Long getQuantidade() {
+        return quantidade;
+    }
+
+    public void setQuantidade(Long quantidade) {
+        this.quantidade = quantidade;
     }
 
     public Long getIdCategoria() {

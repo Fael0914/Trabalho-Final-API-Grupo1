@@ -2,8 +2,10 @@ package org.serratec.Projeto_Final_API.controller;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import org.serratec.Projeto_Final_API.domain.Foto;
+import org.serratec.Projeto_Final_API.dto.MovimentacaoEstoqueDTO;
 import org.serratec.Projeto_Final_API.dto.ProdutoRequestDTO;
 import org.serratec.Projeto_Final_API.dto.ProdutoResponseDTO;
 import org.serratec.Projeto_Final_API.service.FotoService;
@@ -13,14 +15,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestPart;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import jakarta.transaction.Transactional;
@@ -68,4 +63,27 @@ public class ProdutoController {
     public ResponseEntity<ProdutoResponseDTO> editar(@PathVariable Long id, @RequestBody @Valid ProdutoRequestDTO produtoRequestDTO) {
         return ResponseEntity.ok(produtoService.editar(id, produtoRequestDTO));
     }
+
+    @GetMapping("/{id}/estoque")
+    public ResponseEntity<Map<String, Integer>> consultarEstoque(@PathVariable Long id) {
+        Integer estoque = produtoService.consultarEstoque(id);
+        return ResponseEntity.ok(Map.of("estoque", estoque));
+    }
+
+    @PatchMapping("/{id}/estoque/entrada")
+    public ResponseEntity<ProdutoResponseDTO> entradaEstoque(@PathVariable Long id,
+                                                             @Valid @RequestBody MovimentacaoEstoqueDTO dto) {
+        produtoService.entradaEstoque(id, dto.getQuantidade());
+        return ResponseEntity.ok(produtoService.buscarPorId(id));
+    }
+
+    @PatchMapping("/{id}/estoque/saida")
+    public ResponseEntity<ProdutoResponseDTO> saidaEstoque(@PathVariable Long id,
+                                                           @Valid @RequestBody MovimentacaoEstoqueDTO dto) {
+
+        produtoService.saidaEstoque(id, dto.getQuantidade());
+        ProdutoResponseDTO produtoAtualizado = produtoService.buscarPorId(id);
+        return ResponseEntity.ok(produtoAtualizado);
+    }
+
 }

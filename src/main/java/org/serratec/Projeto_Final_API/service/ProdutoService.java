@@ -46,6 +46,7 @@ public class ProdutoService {
 	    dto.setNome(produto.getNome());
 	    dto.setDescricao(produto.getDescricao());
 	    dto.setPreco(produto.getPreco());
+        dto.setQuantidade(produto.getQuantidade());
 
 	    if (produto.getCategoria() != null) {
 	        dto.setCategoria(new CategoriaResponseDTO(
@@ -93,6 +94,7 @@ public class ProdutoService {
             produto.setDescricao(produtoRequestDTO.getDescricao());
         }
         produto.setCategoria(categoriaOpt.get());
+        produto.setQuantidadeEstoque(produtoRequestDTO.getQuantidadeEstoque() == null ? 0 : produtoRequestDTO.getQuantidadeEstoque());
         produto = produtoRepository.save(produto);
         ProdutoResponseDTO produtoResponseDTO = new ProdutoResponseDTO(produto);
         return produtoResponseDTO;
@@ -114,6 +116,9 @@ public class ProdutoService {
             produto.setDescricao(produtoRequestDTO.getDescricao());
         }
         produto.setCategoria(categoriaOpt.get());
+        if (produtoRequestDTO.getQuantidadeEstoque() != null) {
+            produto.setQuantidadeEstoque(produtoRequestDTO.getQuantidadeEstoque());
+        }
 
         produto = produtoRepository.save(produto);
         ProdutoResponseDTO produtoResponseDTO = new ProdutoResponseDTO(produto);
@@ -151,13 +156,42 @@ public class ProdutoService {
         produto.setQuantidade(estoqueAtual + quantidadeLong);
         produtoRepository.save(produto);
     }
-  
-	
+
 	public   ProdutoResponseDTO inserir(Produto produto, MultipartFile file) throws IOException {
 		produto = produtoRepository.save(produto);
 		fotoService.inserir(produto, file);
 		return adicionarImagemUri(produto);
 	}
-	
-	}
+
+    @Transactional
+    public Integer consultarEstoque(Long id) {
+        Produto produto = produtoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Produto não encontrado: " + id));
+        return produto.getQuantidadeEstoque();
+    }
+
+    @Transactional
+    public Integer entradaEstoque(Long id, Integer quantidade) {
+        Produto produto = produtoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Produto não encontrado: " + id));
+
+        produto.setQuantidadeEstoque(produto.getQuantidadeEstoque() + quantidade);
+        produtoRepository.save(produto);
+        return produto.getQuantidadeEstoque();
+    }
+
+    @Transactional
+    public Integer saidaEstoque(Long id, Integer quantidade) {
+        Produto produto = produtoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Produto não encontrado: " + id));
+
+        if (produto.getQuantidadeEstoque() < quantidade) {
+            throw new IllegalArgumentException("Estoque insuficiente. Estoque atual: " + produto.getQuantidadeEstoque());
+        }
+
+        produto.setQuantidadeEstoque(produto.getQuantidadeEstoque() - quantidade);
+        produtoRepository.save(produto);
+        return produto.getQuantidadeEstoque();
+    }
+}
 

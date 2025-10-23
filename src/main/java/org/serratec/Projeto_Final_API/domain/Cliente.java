@@ -3,15 +3,10 @@ package org.serratec.Projeto_Final_API.domain;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -95,9 +90,6 @@ public class Cliente {
 		this.cpf = cpf;
 	}
 
-
-
-
 	public Endereco getEndereco() {
 	    return endereco;
 	}
@@ -121,9 +113,6 @@ public class Cliente {
 	public void setListaDeDesejos(ListaDeDesejos listaDeDesejos) {
 		this.listaDeDesejos = listaDeDesejos;
 	}
-	
-	
-		
 	}
 	
 

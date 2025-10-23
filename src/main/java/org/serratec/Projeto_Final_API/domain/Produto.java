@@ -21,6 +21,9 @@ public class Produto {
     @NotNull(message = "O preço é obrigatório.")
     private Double preco;
 
+    @Column(nullable = false)
+    private Integer quantidadeEstoque = 0;
+
     @NotBlank(message = "Descriçao não pode ser vazio")
     private String descricao;
     
@@ -85,6 +88,12 @@ public class Produto {
     }
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
+    }
+    public Integer getQuantidadeEstoque() {
+        return quantidadeEstoque;
+    }
+    public void setQuantidadeEstoque(Integer quantidadeEstoque) {
+        this.quantidadeEstoque = quantidadeEstoque;
     }
 
 }

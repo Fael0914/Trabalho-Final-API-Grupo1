@@ -56,8 +56,8 @@ public class ProdutoController {
 
 	@Transactional
     @PostMapping(consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
-    public ResponseEntity<ProdutoResponseDTO> salvar(@RequestBody @Valid ProdutoRequestDTO produtoRequestDTO,
-    		@RequestPart MultipartFile file) throws IOException  {
+    public ResponseEntity<ProdutoResponseDTO> salvar(@RequestPart ("produto") @Valid ProdutoRequestDTO produtoRequestDTO,
+    		@RequestPart ("file") MultipartFile file) throws IOException  {
         // Se a validação falhar, o @ControllerAdvice tratará o erro
         // e este código nem será executado.
         ProdutoResponseDTO produtoSalvo = produtoService.salvar(produtoRequestDTO);

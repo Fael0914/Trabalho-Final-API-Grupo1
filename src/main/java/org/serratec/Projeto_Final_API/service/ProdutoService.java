@@ -1,10 +1,12 @@
 package org.serratec.Projeto_Final_API.service;
 
+import jakarta.transaction.Transactional;
 import org.serratec.Projeto_Final_API.domain.Categoria;
 import org.serratec.Projeto_Final_API.domain.Produto;
 import org.serratec.Projeto_Final_API.dto.CategoriaResponseDTO;
 import org.serratec.Projeto_Final_API.dto.ProdutoRequestDTO;
 import org.serratec.Projeto_Final_API.dto.ProdutoResponseDTO;
+import org.serratec.Projeto_Final_API.exception.ItemPedidoException;
 import org.serratec.Projeto_Final_API.exception.NotFoundException;
 import org.serratec.Projeto_Final_API.repository.CategoriaRepository;
 import org.serratec.Projeto_Final_API.repository.ProdutoRepository;
@@ -117,7 +119,38 @@ public class ProdutoService {
         ProdutoResponseDTO produtoResponseDTO = new ProdutoResponseDTO(produto);
         return produtoResponseDTO;
     }
-    
+
+//  Debita uma quantidade do estoque de um produto.
+//  Usado internamente pelo PedidoService.
+    @Transactional
+    public void debitarEstoque(Long produtoId, Integer quantidade) {
+        Produto produto = produtoRepository.findById(produtoId)
+                .orElseThrow(() -> new NotFoundException("Produto não encontrado [debitarEstoque]: " + produtoId));
+
+        Long quantidadeLong = Long.valueOf(quantidade);
+
+        if (produto.getQuantidade() == null || produto.getQuantidade() < quantidadeLong) {
+            throw new ItemPedidoException("Estoque indisponível para: " + produto.getNome());
+        }
+
+        produto.setQuantidade(produto.getQuantidade() - quantidadeLong);
+        produtoRepository.save(produto);
+    }
+
+
+//  Credita uma quantidade ao estoque de um produto.
+//  Usado internamente pelo PedidoService (ex: atualização de pedido).
+    @Transactional
+    public void creditarEstoque(Long produtoId, Integer quantidade) {
+        Produto produto = produtoRepository.findById(produtoId)
+                .orElseThrow(() -> new NotFoundException("Produto não encontrado [creditarEstoque]: " + produtoId));
+
+        Long quantidadeLong = Long.valueOf(quantidade);
+        Long estoqueAtual = (produto.getQuantidade() == null) ? 0L : produto.getQuantidade();
+
+        produto.setQuantidade(estoqueAtual + quantidadeLong);
+        produtoRepository.save(produto);
+    }
   
 	
 	public   ProdutoResponseDTO inserir(Produto produto, MultipartFile file) throws IOException {

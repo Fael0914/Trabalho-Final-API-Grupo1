@@ -2,13 +2,16 @@ package org.serratec.Projeto_Final_API.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import jakarta.transaction.Transactional;
 import org.serratec.Projeto_Final_API.domain.Cliente;
 import org.serratec.Projeto_Final_API.domain.ItemPedido;
 import org.serratec.Projeto_Final_API.domain.Pedido;
 import org.serratec.Projeto_Final_API.domain.Produto;
+import org.serratec.Projeto_Final_API.exception.ItemPedidoException;
 import org.serratec.Projeto_Final_API.exception.NotFoundException;
 import org.serratec.Projeto_Final_API.repository.ClienteRepository;
 import org.serratec.Projeto_Final_API.repository.PedidoRepository;
@@ -28,6 +31,9 @@ public class PedidoService {
     @Autowired
     private ProdutoRepository produtoRepository;
 
+    @Autowired
+    private ProdutoService produtoService;
+
     public List<Pedido> listarTodos() {
         return pedidoRepository.findAll();
     }
@@ -36,32 +42,46 @@ public class PedidoService {
         return pedidoRepository.findById(id);
     }
 
+    @Transactional
     public Pedido criar(Pedido pedido) {
         Cliente cliente = clienteRepository.findById(pedido.getCliente().getId())
                 .orElseThrow(() -> new NotFoundException("Cliente não encontrado"));
         pedido.setCliente(cliente);
         pedido.setDataCriacao(LocalDateTime.now());
 
-        if (pedido.getItens() != null) {
-            for (ItemPedido item : pedido.getItens()) {
-                Produto produto = produtoRepository.findById(item.getProduto().getId())
-                        .orElseThrow(() -> new NotFoundException("Produto não encontrado: " + item.getProduto().getId()));
-                item.setProduto(produto);
-                item.setPedido(pedido);
+        if (pedido.getItens() == null || pedido.getItens().isEmpty()) {
+            throw new ItemPedidoException("O pedido não pode estar vazio.");
+        }
 
-                // Sempre usar o preço real do produto
-                item.setValorVenda(produto.getPreco());
+        for (ItemPedido item : pedido.getItens()) {
+            Produto produto = produtoRepository.findById(item.getProduto().getId())
+                    .orElseThrow(() -> new NotFoundException("Produto não encontrado: " + item.getProduto().getId()));
+
+            if (item.getQuantidade() == null || item.getQuantidade() <= 0) {
+                throw new ItemPedidoException("Quantidade inválida para o item: " + produto.getNome());
             }
+
+            if (produto.getQuantidade() == null || item.getQuantidade() > produto.getQuantidade()) {
+                throw new ItemPedidoException("Estoque indisponível para: " + produto.getNome()
+                        + " | Disponível: " + produto.getQuantidade());
+            }
+
+            item.setProduto(produto);
+            item.setPedido(pedido);
+            item.setValorVenda(produto.getPreco());
         }
 
         Pedido pedidoSalvo = pedidoRepository.save(pedido);
 
-        // Atualiza total do pedido
-        atualizarTotalPedido(pedidoSalvo);
+        for (ItemPedido item : pedidoSalvo.getItens()) {
+            produtoService.debitarEstoque(item.getProduto().getId(), item.getQuantidade());
+        }
 
+        atualizarTotalPedido(pedidoSalvo);
         return pedidoSalvo;
     }
 
+    @Transactional
     public Pedido atualizar(Long id, Pedido pedidoAtualizado) {
         Pedido pedido = pedidoRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Pedido não encontrado"));
@@ -70,26 +90,46 @@ public class PedidoService {
             pedido.setStatus(pedidoAtualizado.getStatus());
         }
 
-        if (pedidoAtualizado.getItens() != null) {
-            pedido.getItens().clear();
-            for (ItemPedido item : pedidoAtualizado.getItens()) {
-                Produto produto = produtoRepository.findById(item.getProduto().getId())
-                        .orElseThrow(() -> new NotFoundException("Produto não encontrado: " + item.getProduto().getId()));
-                item.setProduto(produto);
-                item.setPedido(pedido);
+        // Restaura o estoque dos itens anteriores
+        List<ItemPedido> itensAnteriores = new ArrayList<>(pedido.getItens());
+        for (ItemPedido itemAntigo : itensAnteriores) {
+            produtoService.creditarEstoque(itemAntigo.getProduto().getId(), itemAntigo.getQuantidade());
+        }
 
-                // Sempre usar o preço real do produto
-                item.setValorVenda(produto.getPreco());
+        pedido.getItens().clear();
 
-                pedido.getItens().add(item);
+        List<ItemPedido> itensNovos = (pedidoAtualizado.getItens() != null) ? pedidoAtualizado.getItens() : new ArrayList<>();
+        if (itensNovos.isEmpty()) {
+            throw new ItemPedidoException("O pedido não pode ficar vazio.");
+        }
+
+        // Valida e processa os novos itens
+        for (ItemPedido item : itensNovos) {
+            Produto produto = produtoRepository.findById(item.getProduto().getId())
+                    .orElseThrow(() -> new NotFoundException("Produto não encontrado: " + item.getProduto().getId()));
+
+            if (item.getQuantidade() == null || item.getQuantidade() <= 0) {
+                throw new ItemPedidoException("Quantidade inválida para o item: " + produto.getNome());
             }
+
+            if (produto.getQuantidade() == null || item.getQuantidade() > produto.getQuantidade()) {
+                throw new ItemPedidoException("Estoque indisponível para: " + produto.getNome()
+                        + " | Disponível: " + produto.getQuantidade());
+            }
+
+            item.setProduto(produto);
+            item.setPedido(pedido);
+            item.setValorVenda(produto.getPreco());
+            pedido.getItens().add(item);
         }
 
         Pedido pedidoSalvo = pedidoRepository.save(pedido);
 
-        // Atualiza total do pedido
-        atualizarTotalPedido(pedidoSalvo);
+        for (ItemPedido item : pedidoSalvo.getItens()) {
+            produtoService.debitarEstoque(item.getProduto().getId(), item.getQuantidade());
+        }
 
+        atualizarTotalPedido(pedidoSalvo);
         return pedidoSalvo;
     }
 

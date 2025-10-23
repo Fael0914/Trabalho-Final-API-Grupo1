@@ -2,17 +2,16 @@ package org.serratec.Projeto_Final_API.dto;
 
 import org.serratec.Projeto_Final_API.domain.Produto;
 
-// DTO para exibir dados do produto, incluindo a categoria [cite: 14]
 public class ProdutoResponseDTO {
     private Long id;
     private String nome;
     private String descricao;
     private Double preco;
-    private CategoriaResponseDTO categoria; // Exibe o objeto Categoria
     private String url;
+    private Long quantidade;
+    private CategoriaResponseDTO categoria;
 
 
-    // Construtor que facilita o mapeamento da Entidade para o DTO
     public ProdutoResponseDTO(Produto produto) {
         this.id = produto.getId();
         this.nome = produto.getNome();
@@ -24,16 +23,10 @@ public class ProdutoResponseDTO {
                     produto.getCategoria().getNome()
             );
         }
-        
+        this.url = produto.getUrl();
     }
-    public String getUrl() {
-		return url;
-	}
-	public void setUrl(String url) {
-		this.url = url;
-	}
-	public ProdutoResponseDTO() {
-    }
+
+    public ProdutoResponseDTO() {}
 
     public Long getId() {
         return id;
@@ -65,6 +58,22 @@ public class ProdutoResponseDTO {
 
     public void setPreco(Double preco) {
         this.preco = preco;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
+    }
+
+    public Long getQuantidade() {
+        return quantidade;
+    }
+
+    public void setQuantidade(Long quantidade) {
+        this.quantidade = quantidade;
     }
 
     public CategoriaResponseDTO getCategoria() {

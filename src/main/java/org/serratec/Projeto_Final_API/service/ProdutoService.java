@@ -96,6 +96,7 @@ public class ProdutoService {
         }
         produto.setCategoria(categoriaOpt.get());
         produto.setQuantidadeEstoque(produtoRequestDTO.getQuantidadeEstoque() == null ? 0 : produtoRequestDTO.getQuantidadeEstoque());
+        produto.setQuantidade(produtoRequestDTO.getQuantidade());
         produto = produtoRepository.save(produto);
         ProdutoResponseDTO produtoResponseDTO = new ProdutoResponseDTO(produto);
         return produtoResponseDTO;

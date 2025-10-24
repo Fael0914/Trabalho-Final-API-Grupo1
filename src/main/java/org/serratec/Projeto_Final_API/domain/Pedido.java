@@ -6,6 +6,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class Pedido {
@@ -26,16 +27,37 @@ public class Pedido {
     @Enumerated(EnumType.STRING)
     private StatusPedido status;
 
-    @Column(name = "total")
-    private BigDecimal total = BigDecimal.ZERO;
+    @ManyToOne
+    @JoinColumn(name = "cupom_id")
+    private CupomPedido cupom;
 
-    public void atualizarTotal() {
-        if (itens != null && !itens.isEmpty()) {
-            this.total = itens.stream()
-                    .map(ItemPedido::getSubtotal)
-                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+    @Column(name = "total")
+    private double total;
+
+    public double aplicarCupom(Double total) {
+        if (cupom == null || cupom.getValor() == null || cupom.getValor() <= 0) {
+            return total;
         }
-    }
+        double desconto = cupom.getValor();
+
+           if (desconto != 10 && total < 100) {
+               throw new IllegalArgumentException("O cupom não pode ser aplicado nesse valor");
+           }
+           if(desconto != 20 && total < 200) {
+               throw new IllegalArgumentException("O cupom não pode ser aplicado nesse valor");
+           }
+            if(desconto != 50 && total < 500) {
+                throw new IllegalArgumentException("O cupom não pode ser aplicado nesse valor");
+        }
+            double novoTotal = total - (total * desconto / 100);
+            if(novoTotal < 0) {
+                novoTotal = 0;
+            }
+            return novoTotal;
+       }
+
+
+
 
     public Pedido() {}
 
@@ -54,6 +76,14 @@ public class Pedido {
     public StatusPedido getStatus() { return status; }
     public void setStatus(StatusPedido status) { this.status = status; }
 
-    public BigDecimal getTotal() { return total; }
-    public void setTotal(BigDecimal total) { this.total = total; }
+    public double getTotal() { return total; }
+    public void setTotal(double total) { this.total = total; }
+
+    public CupomPedido getCupom() {
+        return cupom;
+    }
+
+    public void setCupom(CupomPedido cupom) {
+        this.cupom = cupom;
+    }
 }

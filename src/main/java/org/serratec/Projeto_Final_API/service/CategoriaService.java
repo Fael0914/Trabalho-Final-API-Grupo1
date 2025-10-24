@@ -1,4 +1,4 @@
-package org.serratec.Projeto_Final_API.service;
+ package org.serratec.Projeto_Final_API.service;
 
 import jakarta.transaction.Transactional;
 import org.serratec.Projeto_Final_API.domain.Categoria;

@@ -90,9 +90,6 @@ public class Cliente {
 		this.cpf = cpf;
 	}
 
-
-
-
 	public Endereco getEndereco() {
 	    return endereco;
 	}
@@ -116,9 +113,6 @@ public class Cliente {
 	public void setListaDeDesejos(ListaDeDesejos listaDeDesejos) {
 		this.listaDeDesejos = listaDeDesejos;
 	}
-	
-	
-		
 	}
 	
 

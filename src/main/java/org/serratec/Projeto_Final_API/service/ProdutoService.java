@@ -81,13 +81,14 @@ public class ProdutoService {
         return produtoResponseDTO;
     }
 
-    public ProdutoResponseDTO salvar(ProdutoRequestDTO produtoRequestDTO) {
+    public ProdutoResponseDTO salvar(ProdutoRequestDTO produtoRequestDTO, MultipartFile file) throws IOException {
         Optional<Categoria> categoriaOpt = categoriaRepository.findById(produtoRequestDTO.getIdCategoria());
 
         if (categoriaOpt.isEmpty()) {
             throw new NotFoundException("Categoria não encontrada com ID: " + produtoRequestDTO.getIdCategoria());
         }
         Produto produto = new Produto();
+        fotoService.inserir(produto, file);
         produto.setNome(produtoRequestDTO.getNome());
         produto.setPreco(produtoRequestDTO.getPreco());
         if (produtoRequestDTO.getDescricao() != null) {

@@ -41,28 +41,6 @@ public class ProdutoService {
 
 
     
-    public ProdutoResponseDTO adicionarImagemUri(Produto produto) {
-		URI uri = ServletUriComponentsBuilder
-				.fromCurrentRequest()
-				.path("/{id}/foto")
-				.buildAndExpand(produto.getId())
-				.toUri();
-		
-		ProdutoResponseDTO dto = new ProdutoResponseDTO(produto);
-        // Pode chamar o construtor com o Objeto diretamente, acho que não precisa fazer desse jeito
-//	    dto.setNome(produto.getNome());
-//	    dto.setDescricao(produto.getDescricao());
-//	    dto.setPreco(produto.getPreco());
-//
-//	    if (produto.getCategoria() != null) {
-//	        dto.setCategoria(new CategoriaResponseDTO(
-//	                produto.getCategoria().getId(),
-//	                produto.getCategoria().getNome()
-//	        ));
-//	    }
-	    dto.setUrl(uri.toString());
-	    return dto;
-	}
     public List<ProdutoResponseDTO> listarTodos() {
         List<Produto> produtos = produtoRepository.findAll();
 
@@ -92,7 +70,11 @@ public class ProdutoService {
         if (categoriaOpt.isEmpty()) {
             throw new NotFoundException("Categoria não encontrada com ID: " + produtoRequestDTO.getIdCategoria());
         }
+    
+        
         Produto produto = new Produto();
+        
+        produto.setUrl(produtoRequestDTO.getUrl());
         produto.setNome(produtoRequestDTO.getNome());
         produto.setPreco(produtoRequestDTO.getPreco());
         if (produtoRequestDTO.getDescricao() != null) {
@@ -101,10 +83,16 @@ public class ProdutoService {
         produto.setCategoria(categoriaOpt.get());
         produto.setQuantidadeEstoque(produtoRequestDTO.getQuantidadeEstoque() == null ? 0 : produtoRequestDTO.getQuantidadeEstoque());
         produto = produtoRepository.save(produto);
-
-        if (file != null && !file.isEmpty()) {
-            fotoService.inserir(produto, file);
-        }
+        fotoService.inserir(produto, file);  
+        
+        URI uri = ServletUriComponentsBuilder
+				.fromCurrentRequest()
+				.path("/{id}/foto")
+				.buildAndExpand(produto.getId())
+				.toUri();
+        produto.setUrl(uri.toString());
+        
+        produto = produtoRepository.save(produto);
 
         ProdutoResponseDTO produtoResponseDTO = new ProdutoResponseDTO(produto);
         return produtoResponseDTO;
@@ -129,7 +117,7 @@ public class ProdutoService {
         if (produtoRequestDTO.getQuantidadeEstoque() != null) {
             produto.setQuantidadeEstoque(produtoRequestDTO.getQuantidadeEstoque());
         }
-
+        
         produto = produtoRepository.save(produto);
         ProdutoResponseDTO produtoResponseDTO = new ProdutoResponseDTO(produto);
         return produtoResponseDTO;

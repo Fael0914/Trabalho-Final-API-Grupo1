@@ -152,13 +152,6 @@ public class ProdutoService {
         produto.setQuantidadeEstoque(estoqueAtual + quantidade);
         produtoRepository.save(produto);
     }
-
-	public   ProdutoResponseDTO inserir(Produto produto, MultipartFile file) throws IOException {
-		produto = produtoRepository.save(produto);
-		fotoService.inserir(produto, file);
-		return adicionarImagemUri(produto);
-	}
-		
 		/**
 	     * Retorna todos os produtos de uma lista de desejos específica.
 	     */

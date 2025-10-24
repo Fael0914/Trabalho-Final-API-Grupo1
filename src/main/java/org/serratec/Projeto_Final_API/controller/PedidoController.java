@@ -1,12 +1,16 @@
 package org.serratec.Projeto_Final_API.controller;
 
-import org.serratec.Projeto_Final_API.domain.Pedido;
+import org.serratec.Projeto_Final_API.dto.PedidoRequestDTO;
+import org.serratec.Projeto_Final_API.dto.PedidoResponseDTO;
+import org.serratec.Projeto_Final_API.exception.EnumValidationException;
 import org.serratec.Projeto_Final_API.service.PedidoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import jakarta.validation.Valid;
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -17,40 +21,36 @@ public class PedidoController {
     private PedidoService pedidoService;
 
     @GetMapping
-    public ResponseEntity<List<Pedido>> listarTodos() {
+    public ResponseEntity<List<PedidoResponseDTO>> listarTodos() {
         return ResponseEntity.ok(pedidoService.listarTodos());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Pedido> buscarPorId(@PathVariable Long id) {
-        return pedidoService.buscarPorId(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<PedidoResponseDTO> buscarPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(pedidoService.buscarPorId(id));
     }
 
     @PostMapping
-    public ResponseEntity<Pedido> criar(@Valid @RequestBody Pedido pedido) {
-            Pedido novoPedido = pedidoService.criar(pedido);
-            return ResponseEntity.ok(novoPedido);
+    public ResponseEntity<PedidoResponseDTO> criar(@Valid @RequestBody PedidoRequestDTO pedidoDTO) throws EnumValidationException {
+        PedidoResponseDTO novoPedido = pedidoService.criar(pedidoDTO);
+
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(novoPedido.getId())
+                .toUri();
+
+        return ResponseEntity.created(uri).body(novoPedido);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Pedido> atualizar(@PathVariable Long id, @Valid @RequestBody  Pedido pedidoAtualizado) {
-        try {
-            Pedido pedido = pedidoService.atualizar(id, pedidoAtualizado);
-            return ResponseEntity.ok(pedido);
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<PedidoResponseDTO> atualizar(@PathVariable Long id, @Valid @RequestBody PedidoRequestDTO pedidoDTO) throws EnumValidationException {
+        PedidoResponseDTO pedidoAtualizado = pedidoService.atualizar(id, pedidoDTO);
+        return ResponseEntity.ok(pedidoAtualizado);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
-        try {
-            pedidoService.deletar(id);
-            return ResponseEntity.noContent().build();
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+        pedidoService.deletar(id);
+        return ResponseEntity.noContent().build();
     }
 }

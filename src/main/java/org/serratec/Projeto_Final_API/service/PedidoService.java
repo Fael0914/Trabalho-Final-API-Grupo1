@@ -64,9 +64,9 @@ public class PedidoService {
                 throw new ItemPedidoException("Quantidade inválida para o item: " + produto.getNome());
             }
 
-            if (produto.getQuantidade() == null || item.getQuantidade() > produto.getQuantidade()) {
+            if (produto.getQuantidadeEstoque() == null || item.getQuantidade() > produto.getQuantidadeEstoque()) {
                 throw new ItemPedidoException("Estoque indisponível para: " + produto.getNome()
-                        + " | Disponível: " + produto.getQuantidade());
+                        + " | Disponível: " + produto.getQuantidadeEstoque());
             }
 
             item.setProduto(produto);
@@ -120,9 +120,9 @@ public class PedidoService {
                 throw new ItemPedidoException("Quantidade inválida para o item: " + produto.getNome());
             }
 
-            if (produto.getQuantidade() == null || item.getQuantidade() > produto.getQuantidade()) {
+            if (produto.getQuantidadeEstoque() == null || item.getQuantidade() > produto.getQuantidadeEstoque()) {
                 throw new ItemPedidoException("Estoque indisponível para: " + produto.getNome()
-                        + " | Disponível: " + produto.getQuantidade());
+                        + " | Disponível: " + produto.getQuantidadeEstoque());
             }
 
             item.setProduto(produto);

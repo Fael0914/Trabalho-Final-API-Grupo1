@@ -23,7 +23,7 @@ public class ProdutoResponseDTO {
                     produto.getCategoria().getNome()
             );
         }
-        this.url = produto.getUrl();
+    
     }
 
     public ProdutoResponseDTO() {}

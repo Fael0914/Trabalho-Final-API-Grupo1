@@ -3,6 +3,7 @@ package org.serratec.Projeto_Final_API.domain;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.Column;
@@ -11,11 +12,14 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 @Entity
+@Table(name = "cliente")
 public class Cliente {
  
 	@Id
@@ -120,6 +124,11 @@ public class Cliente {
 
 	public void setListaDeDesejos(ListaDeDesejos listaDeDesejos) {
 		this.listaDeDesejos = listaDeDesejos;
+	}
+
+	public Iterable<Produto> getProdutos() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 	
 	

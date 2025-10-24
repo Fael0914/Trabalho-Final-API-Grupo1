@@ -16,15 +16,12 @@ public class ProdutoRequestDTO {
     @Positive(message = "O preço deve ser um valor positivo.")
     private Double preco;
 
-    @NotNull(message = "A quantidade não pode ser nula.")
-    @Positive(message = "A quantidade não pode ser negativa.")
-    private Long quantidade;
-
     @NotNull(message = "O ID da categoria não pode ser nulo.")
     @Positive(message = "O id da Categoria não pode ser negativo.")
     private Long idCategoria;
 
-    @Min(value = 0, message = "Quantidade em estoque não pode ser negativa")
+    @NotNull(message = "A quantidade em estoque não pode ser nula.")
+    @Min(value = 0, message = "A quantidade em estoque não pode ser negativa.")
     private Integer quantidadeEstoque;
 
     public Integer getQuantidadeEstoque() {
@@ -56,14 +53,6 @@ public class ProdutoRequestDTO {
 
     public void setPreco(Double preco) {
         this.preco = preco;
-    }
-
-    public Long getQuantidade() {
-        return quantidade;
-    }
-
-    public void setQuantidade(Long quantidade) {
-        this.quantidade = quantidade;
     }
 
     public Long getIdCategoria() {

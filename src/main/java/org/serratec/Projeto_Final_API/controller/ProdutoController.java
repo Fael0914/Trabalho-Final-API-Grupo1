@@ -61,7 +61,7 @@ public class ProdutoController {
 
     @PostMapping("/semFoto")
     public ResponseEntity<ProdutoResponseDTO> salvarSemFoto(@Valid @RequestBody ProdutoRequestDTO produtoRequestDTO) throws IOException {
-        ProdutoResponseDTO produtoSalvo = produtoService.salvar(produtoRequestDTO);
+        ProdutoResponseDTO produtoSalvo = produtoService.salvar(produtoRequestDTO, null);
         return ResponseEntity.ok(produtoSalvo);
     }
 

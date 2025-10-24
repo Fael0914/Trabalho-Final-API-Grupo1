@@ -42,19 +42,18 @@ public class ProdutoService {
 				.buildAndExpand(produto.getId())
 				.toUri();
 		
-		ProdutoResponseDTO dto = new ProdutoResponseDTO();
-	    dto.setNome(produto.getNome());
-	    dto.setDescricao(produto.getDescricao());
-	    dto.setPreco(produto.getPreco());
-        dto.setQuantidade(produto.getQuantidade());
-
-	    if (produto.getCategoria() != null) {
-	        dto.setCategoria(new CategoriaResponseDTO(
-	                produto.getCategoria().getId(),
-	                produto.getCategoria().getNome()
-	        ));
-	    }
-
+		ProdutoResponseDTO dto = new ProdutoResponseDTO(produto);
+        // Pode chamar o construtor com o Objeto diretamente, acho que não precisa fazer desse jeito
+//	    dto.setNome(produto.getNome());
+//	    dto.setDescricao(produto.getDescricao());
+//	    dto.setPreco(produto.getPreco());
+//
+//	    if (produto.getCategoria() != null) {
+//	        dto.setCategoria(new CategoriaResponseDTO(
+//	                produto.getCategoria().getId(),
+//	                produto.getCategoria().getNome()
+//	        ));
+//	    }
 	    dto.setUrl(uri.toString());
 	    return dto;
 	}
@@ -88,7 +87,6 @@ public class ProdutoService {
             throw new NotFoundException("Categoria não encontrada com ID: " + produtoRequestDTO.getIdCategoria());
         }
         Produto produto = new Produto();
-        fotoService.inserir(produto, file);
         produto.setNome(produtoRequestDTO.getNome());
         produto.setPreco(produtoRequestDTO.getPreco());
         if (produtoRequestDTO.getDescricao() != null) {
@@ -96,8 +94,12 @@ public class ProdutoService {
         }
         produto.setCategoria(categoriaOpt.get());
         produto.setQuantidadeEstoque(produtoRequestDTO.getQuantidadeEstoque() == null ? 0 : produtoRequestDTO.getQuantidadeEstoque());
-        produto.setQuantidade(produtoRequestDTO.getQuantidade());
         produto = produtoRepository.save(produto);
+
+        if (file != null && !file.isEmpty()) {
+            fotoService.inserir(produto, file);
+        }
+
         ProdutoResponseDTO produtoResponseDTO = new ProdutoResponseDTO(produto);
         return produtoResponseDTO;
     }
@@ -134,13 +136,12 @@ public class ProdutoService {
         Produto produto = produtoRepository.findById(produtoId)
                 .orElseThrow(() -> new NotFoundException("Produto não encontrado [debitarEstoque]: " + produtoId));
 
-        Long quantidadeLong = Long.valueOf(quantidade);
 
-        if (produto.getQuantidade() == null || produto.getQuantidade() < quantidadeLong) {
+        if (produto.getQuantidadeEstoque() == null || produto.getQuantidadeEstoque() < quantidade) {
             throw new ItemPedidoException("Estoque indisponível para: " + produto.getNome());
         }
 
-        produto.setQuantidade(produto.getQuantidade() - quantidadeLong);
+        produto.setQuantidadeEstoque(produto.getQuantidadeEstoque() - quantidade);
         produtoRepository.save(produto);
     }
 
@@ -152,10 +153,9 @@ public class ProdutoService {
         Produto produto = produtoRepository.findById(produtoId)
                 .orElseThrow(() -> new NotFoundException("Produto não encontrado [creditarEstoque]: " + produtoId));
 
-        Long quantidadeLong = Long.valueOf(quantidade);
-        Long estoqueAtual = (produto.getQuantidade() == null) ? 0L : produto.getQuantidade();
+        Integer estoqueAtual = (produto.getQuantidadeEstoque() == null) ? 0 : produto.getQuantidadeEstoque();
 
-        produto.setQuantidade(estoqueAtual + quantidadeLong);
+        produto.setQuantidadeEstoque(estoqueAtual + quantidade);
         produtoRepository.save(produto);
     }
 

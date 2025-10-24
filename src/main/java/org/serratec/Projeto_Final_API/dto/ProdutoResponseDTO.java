@@ -8,7 +8,6 @@ public class ProdutoResponseDTO {
     private String descricao;
     private Double preco;
     private String url;
-    private Long quantidade;
     private CategoriaResponseDTO categoria;
     private Integer quantidadeEstoque;
 
@@ -24,7 +23,6 @@ public class ProdutoResponseDTO {
                     produto.getCategoria().getNome()
             );
         }
-        this.quantidade = produto.getQuantidade();
         this.quantidadeEstoque = produto.getQuantidadeEstoque();
         this.url = produto.getUrl();
     }
@@ -69,14 +67,6 @@ public class ProdutoResponseDTO {
 
     public void setUrl(String url) {
         this.url = url;
-    }
-
-    public Long getQuantidade() {
-        return quantidade;
-    }
-
-    public void setQuantidade(Long quantidade) {
-        this.quantidade = quantidade;
     }
 
     public CategoriaResponseDTO getCategoria() {

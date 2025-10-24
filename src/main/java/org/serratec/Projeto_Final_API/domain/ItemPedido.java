@@ -24,14 +24,14 @@ public class ItemPedido {
     @Column(name = "valor_venda", nullable = false)
     private Double valorVenda;
 
-    private BigDecimal desconto = BigDecimal.ZERO;
+    private Double desconto = 0.0;
 
-    public BigDecimal getSubtotal() {
-        BigDecimal valor = valorVenda != null ? BigDecimal.valueOf(valorVenda) : BigDecimal.ZERO;
-        BigDecimal desc = desconto != null ? desconto : BigDecimal.ZERO;
+    public double getSubtotal() {
+        double valor = valorVenda != null ? valorVenda : 0.0;
+        double desc = desconto != null ? desconto : 0.0;
         int qtd = quantidade != null ? quantidade : 0;
 
-        return valor.multiply(BigDecimal.valueOf(qtd)).subtract(desc);
+        return (valor * qtd) - desc;
     }
 
     public ItemPedido() {}
@@ -51,6 +51,6 @@ public class ItemPedido {
     public Double getValorVenda() { return valorVenda; }
     public void setValorVenda(Double valorVenda) { this.valorVenda = valorVenda; }
 
-    public BigDecimal getDesconto() { return desconto; }
-    public void setDesconto(BigDecimal desconto) { this.desconto = desconto; }
+    public double getDesconto() { return desconto; }
+    public void setDesconto(double desconto) { this.desconto = desconto; }
 }

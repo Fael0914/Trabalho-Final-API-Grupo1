@@ -10,8 +10,12 @@
 
   FALTAM:
 
-  Criar um DTO para pedido, deixar mais limpa a saida.
-  Swagger
+  * [ ] Criar um DTO para pedido, deixar mais limpa a saida.
+  * [ ] Swagger
+  * [ ] Verificações de erros
 
   
 
+Observações Gabriel
+* [ ] Ajustar métodos do CRUD de Produtos: Ver toda a questão da foto ser obrigatória ou não e se devemos criar os métodos para cada um dos casos.
+* [ ] 

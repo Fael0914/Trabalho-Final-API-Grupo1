@@ -1,6 +1,5 @@
 package org.serratec.Projeto_Final_API.service;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +13,7 @@ import org.serratec.Projeto_Final_API.domain.Produto;
 import org.serratec.Projeto_Final_API.exception.ItemPedidoException;
 import org.serratec.Projeto_Final_API.exception.NotFoundException;
 import org.serratec.Projeto_Final_API.repository.ClienteRepository;
+import org.serratec.Projeto_Final_API.repository.CupomRepository;
 import org.serratec.Projeto_Final_API.repository.PedidoRepository;
 import org.serratec.Projeto_Final_API.repository.ProdutoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +24,9 @@ public class PedidoService {
 
     @Autowired
     private PedidoRepository pedidoRepository;
+
+    @Autowired
+    CupomRepository cupomRepository;
 
     @Autowired
     private ClienteRepository clienteRepository;
@@ -61,14 +64,19 @@ public class PedidoService {
                 throw new ItemPedidoException("Quantidade inválida para o item: " + produto.getNome());
             }
 
-            if (produto.getQuantidade() == null || item.getQuantidade() > produto.getQuantidade()) {
+            if (produto.getQuantidadeEstoque() == null || item.getQuantidade() > produto.getQuantidadeEstoque()) {
                 throw new ItemPedidoException("Estoque indisponível para: " + produto.getNome()
-                        + " | Disponível: " + produto.getQuantidade());
+                        + " | Disponível: " + produto.getQuantidadeEstoque());
             }
 
             item.setProduto(produto);
             item.setPedido(pedido);
             item.setValorVenda(produto.getPreco());
+        }
+
+        if (pedido.getCupom() != null && pedido.getCupom().getId() != null) {
+            pedido.setCupom(cupomRepository.findById(pedido.getCupom().getId())
+                    .orElseThrow(() -> new NotFoundException("Cupom não encontrado")));
         }
 
         Pedido pedidoSalvo = pedidoRepository.save(pedido);
@@ -77,7 +85,7 @@ public class PedidoService {
             produtoService.debitarEstoque(item.getProduto().getId(), item.getQuantidade());
         }
 
-        atualizarTotalPedido(pedidoSalvo);
+        atualizarTotalPedido(pedido);
         return pedidoSalvo;
     }
 
@@ -112,9 +120,9 @@ public class PedidoService {
                 throw new ItemPedidoException("Quantidade inválida para o item: " + produto.getNome());
             }
 
-            if (produto.getQuantidade() == null || item.getQuantidade() > produto.getQuantidade()) {
+            if (produto.getQuantidadeEstoque() == null || item.getQuantidade() > produto.getQuantidadeEstoque()) {
                 throw new ItemPedidoException("Estoque indisponível para: " + produto.getNome()
-                        + " | Disponível: " + produto.getQuantidade());
+                        + " | Disponível: " + produto.getQuantidadeEstoque());
             }
 
             item.setProduto(produto);
@@ -140,14 +148,15 @@ public class PedidoService {
         pedidoRepository.deleteById(id);
     }
 
-    // Método auxiliar para atualizar total do pedido
     private void atualizarTotalPedido(Pedido pedido) {
         if (pedido.getItens() != null && !pedido.getItens().isEmpty()) {
-            BigDecimal total = pedido.getItens().stream()
-                    .map(ItemPedido::getSubtotal)
-                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            double total = pedido.getItens().stream()
+                    .mapToDouble(ItemPedido::getSubtotal)
+                    .sum();
+            total = pedido.aplicarCupom(total);
             pedido.setTotal(total);
-            pedidoRepository.save(pedido);
+        } else {
+            pedido.setTotal(0.0);
         }
     }
 }

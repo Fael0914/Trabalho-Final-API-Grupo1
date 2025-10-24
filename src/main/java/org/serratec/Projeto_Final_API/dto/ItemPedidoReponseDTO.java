@@ -10,8 +10,8 @@ public class ItemPedidoReponseDTO {
 	private String nomeProduto;
 	private Integer quantidade;
 	private Double valorVenda;
-	private BigDecimal desconto;
-	private BigDecimal subtotal;
+	private double desconto;
+	private double subtotal;
 
 	public ItemPedidoReponseDTO(ItemPedido item) {
 		super();
@@ -55,19 +55,19 @@ public class ItemPedidoReponseDTO {
 		this.valorVenda = valorVenda;
 	}
 
-	public BigDecimal getDesconto() {
+	public double getDesconto() {
 		return desconto;
 	}
 
-	public void setDesconto(BigDecimal desconto) {
+	public void setDesconto(double desconto) {
 		this.desconto = desconto;
 	}
 
-	public BigDecimal getSubtotal() {
+	public double getSubtotal() {
 		return subtotal;
 	}
 
-	public void setSubtotal(BigDecimal subtotal) {
+	public void setSubtotal(double subtotal) {
 		this.subtotal = subtotal;
 	}
 

@@ -29,17 +29,13 @@ public class PedidoController {
     }
 
     @PostMapping
-    public ResponseEntity<Pedido> criar(@RequestBody @Valid Pedido pedido) {
-        try {
+    public ResponseEntity<Pedido> criar(@Valid @RequestBody Pedido pedido) {
             Pedido novoPedido = pedidoService.criar(pedido);
             return ResponseEntity.ok(novoPedido);
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(null);
-        }
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Pedido> atualizar(@PathVariable Long id, @RequestBody @Valid Pedido pedidoAtualizado) {
+    public ResponseEntity<Pedido> atualizar(@PathVariable Long id, @Valid @RequestBody  Pedido pedidoAtualizado) {
         try {
             Pedido pedido = pedidoService.atualizar(id, pedidoAtualizado);
             return ResponseEntity.ok(pedido);

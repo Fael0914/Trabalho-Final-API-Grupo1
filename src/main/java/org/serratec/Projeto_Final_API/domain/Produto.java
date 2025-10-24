@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+import jakarta.persistence.Column; 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -14,6 +15,8 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull; 
 
 @Entity
 @Table(name = "produto")
@@ -24,24 +27,39 @@ public class Produto {
     private Long id;
 
     private String nome;
+
+    // COMBINAÇÃO DAS ALTERAÇÕES
+    // A anotação @NotBlank foi adicionada pela outra branch
+    @NotBlank(message = "Descriçao não pode ser vazio")
     private String descricao;
+
+    // Ambas as branches tinham 'preco', mas a outra branch adicionou @NotNull
+    @NotNull(message = "O preço é obrigatório.")
     private Double preco;
-    private Long quantidade;
+
+    // O campo 'quantidade' foi renomeado para 'quantidadeEstoque' com anotações
+    @Column(nullable = false)
+    private Integer quantidadeEstoque = 0;
     
+    // O campo 'url' foi adicionado pela outra branch
+    @Column
+    private String url;
+
+    // As duas branches tinham 'categoria', mas a outra branch usou uma anotação mais completa
     @ManyToOne
-    @JoinColumn(name = "categoria_id")
+    @JoinColumn(name = "categoria_id", nullable = false)
     @JsonIgnoreProperties("produtos")
     private Categoria categoria;
+    
+    // FIM DA COMBINAÇÃO DAS ALTERAÇÕES
+    
 
     @OneToOne
     @JoinColumn(name = "foto_id")
     @JsonIgnoreProperties("produto")
     private Foto foto;
     
-    
-
     @ManyToMany(mappedBy = "produtos")
-
     private List<ListaDeDesejos> listasDeDesejos = new ArrayList<>();
 
     // Getters e Setters
@@ -49,18 +67,18 @@ public class Produto {
         return id;
     }
     public Categoria getCategoria() {
-		return categoria;
-	}
-	public void setCategoria(Categoria categoria) {
-		this.categoria = categoria;
-	}
-	public Foto getFoto() {
-		return foto;
-	}
-	public void setFoto(Foto foto) {
-		this.foto = foto;
-	}
-	public void setId(Long id) {
+        return categoria;
+    }
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
+    }
+    public Foto getFoto() {
+        return foto;
+    }
+    public void setFoto(Foto foto) {
+        this.foto = foto;
+    }
+    public void setId(Long id) {
         this.id = id;
     }
     public String getNome() {
@@ -87,10 +105,21 @@ public class Produto {
     public void setListasDeDesejos(List<ListaDeDesejos> listasDeDesejos) {
         this.listasDeDesejos = listasDeDesejos;
     }
-	public Long getQuantidade() {
-		return quantidade;
+    
+    // GETTER E SETTER DA QUANTIDADE MUDARAM
+	public Integer getQuantidadeEstoque() {
+		return quantidadeEstoque;
 	}
-	public void setQuantidade(Long quantidade) {
-		this.quantidade = quantidade;
+	public void setQuantidadeEstoque(Integer quantidadeEstoque) {
+		this.quantidadeEstoque = quantidadeEstoque;
 	}
+
+    // GETTER E SETTER DA URL ADICIONADOS
+    public String getUrl() {
+        return url;
+    }
+    public void setUrl(String url) {
+        this.url = url;
+    }
+
 }

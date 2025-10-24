@@ -1,27 +1,28 @@
 package org.serratec.Projeto_Final_API.service;
 
-import jakarta.transaction.Transactional;
-import org.serratec.Projeto_Final_API.domain.Categoria;
-import org.serratec.Projeto_Final_API.domain.ItemPedido;
-import org.serratec.Projeto_Final_API.domain.Produto;
-import org.serratec.Projeto_Final_API.dto.CategoriaResponseDTO;
-import org.serratec.Projeto_Final_API.dto.ProdutoRequestDTO;
-import org.serratec.Projeto_Final_API.dto.ProdutoResponseDTO;
-import org.serratec.Projeto_Final_API.exception.ItemPedidoException;
-import org.serratec.Projeto_Final_API.exception.NotFoundException;
-import org.serratec.Projeto_Final_API.repository.CategoriaRepository;
-import org.serratec.Projeto_Final_API.repository.ProdutoRepository;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-
 import java.io.IOException;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+
+import org.serratec.Projeto_Final_API.domain.Categoria;
+import org.serratec.Projeto_Final_API.domain.ListaDeDesejos;
+import org.serratec.Projeto_Final_API.domain.Produto;
+import org.serratec.Projeto_Final_API.dto.ProdutoRequestDTO;
+import org.serratec.Projeto_Final_API.dto.ProdutoResponseDTO;
+import org.serratec.Projeto_Final_API.exception.ItemPedidoException;
+import org.serratec.Projeto_Final_API.exception.NotFoundException;
+import org.serratec.Projeto_Final_API.repository.CategoriaRepository;
+import org.serratec.Projeto_Final_API.repository.ListaDeDesejosRepository;
+import org.serratec.Projeto_Final_API.repository.ProdutoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import jakarta.transaction.Transactional;
 
 @Service
 public class ProdutoService {
@@ -34,6 +35,10 @@ public class ProdutoService {
     
     @Autowired
     private FotoService fotoService;
+    
+    @Autowired
+    private ListaDeDesejosRepository listaDeDesejosRepository;
+
 
     
     public List<ProdutoResponseDTO> listarTodos() {
@@ -148,11 +153,56 @@ public class ProdutoService {
         produtoRepository.save(produto);
     }
 
-//	public   ProdutoResponseDTO inserir(Produto produto, MultipartFile file) throws IOException {
-//		produto = produtoRepository.save(produto);
-//		fotoService.inserir(produto, file);
-//		return adicionarImagemUri(produto);
-//	}
+	public   ProdutoResponseDTO inserir(Produto produto, MultipartFile file) throws IOException {
+		produto = produtoRepository.save(produto);
+		fotoService.inserir(produto, file);
+		return adicionarImagemUri(produto);
+	}
+		
+		/**
+	     * Retorna todos os produtos de uma lista de desejos específica.
+	     */
+	    public List<Produto> pesquisaPorProdutoNaListaDeDesejos(Long idLista) {
+	        Optional<ListaDeDesejos> listaOpt = listaDeDesejosRepository.findById(idLista);
+	        return listaOpt.map(ListaDeDesejos::getProdutos).orElse(List.of());
+	    }
+	    
+	    /**
+	     * Pesquisa produtos pelo nome dentro de uma lista de desejos específica.
+	     */
+	    public List<Produto> pesquisaPorIdDeProdutoNaListaDeDesejos(Long idLista, String nome) {
+	        Optional<ListaDeDesejos> listaOpt = listaDeDesejosRepository.findById(idLista);
+	        if (listaOpt.isEmpty()) {
+	            return List.of();
+	        }
+	        return listaOpt.get().getProdutos().stream()
+	                .filter(prod -> prod.getNome().toLowerCase().contains(nome.toLowerCase()))
+	                .collect(Collectors.toList());
+	    }
+	    
+	    /**
+	     * Remove um produto da lista de desejos de um cliente.
+	     */
+	    public Produto removeProdutoListaDeDesejo(Long idProduto, Long idLista) {
+	        Optional<ListaDeDesejos> listaOpt = listaDeDesejosRepository.findById(idLista);
+	        Optional<Produto> produtoOpt = produtoRepository.findById(idProduto);
+
+	        if (listaOpt.isEmpty() || produtoOpt.isEmpty()) {
+	            throw new RuntimeException("Lista de desejos ou produto não encontrado.");
+	        }
+
+	        ListaDeDesejos lista = listaOpt.get();
+	        Produto produto = produtoOpt.get();
+
+	        lista.getProdutos().remove(produto);
+	        listaDeDesejosRepository.save(lista);
+
+	        return produto;
+	    }
+	
+	
+	
+	
 
     @Transactional
     public Integer consultarEstoque(Long id) {
@@ -185,4 +235,5 @@ public class ProdutoService {
         return produto.getQuantidadeEstoque();
     }
 }
+
 

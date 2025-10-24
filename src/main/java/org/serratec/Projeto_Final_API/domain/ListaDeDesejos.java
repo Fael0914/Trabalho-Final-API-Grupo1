@@ -12,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
@@ -24,8 +25,9 @@ public class ListaDeDesejos {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     
-    @OneToOne
-    @MapsId
+    private String nome;
+    
+    @ManyToOne
     @JoinColumn(name = "cliente_id")
     @JsonIgnoreProperties("listaDeDesejos")
     private Cliente cliente;
@@ -62,4 +64,12 @@ public class ListaDeDesejos {
     public void setProdutos(List<Produto> produtos) {
         this.produtos = produtos;
     }
+
+	public String getNome() {
+		return nome;
+	}
+
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
 }

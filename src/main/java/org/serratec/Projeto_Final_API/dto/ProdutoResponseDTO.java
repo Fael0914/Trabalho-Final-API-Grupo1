@@ -23,6 +23,9 @@ public class ProdutoResponseDTO {
                     produto.getCategoria().getNome()
             );
         }
+
+    
+
         this.quantidadeEstoque = produto.getQuantidadeEstoque();
         this.url = produto.getUrl();
     }

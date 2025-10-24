@@ -1,11 +1,13 @@
 package org.serratec.Projeto_Final_API.domain;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
@@ -53,9 +55,9 @@ public class Cliente {
 	
 	private LocalDate dataCadastro = LocalDate.now();
 	
-	@OneToOne(mappedBy = "cliente")
+	@OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL)
     @JsonIgnoreProperties("cliente")
-    private ListaDeDesejos listaDeDesejos;
+	private List<ListaDeDesejos> listasDeDesejos = new ArrayList<>();
 	
 	public Cliente () {} // construtor vazio, necessário pelo JPA
 
@@ -118,21 +120,19 @@ public class Cliente {
 		this.dataCadastro = dataCadastro;
 	}
 
-	public ListaDeDesejos getListaDeDesejos() {
-		return listaDeDesejos;
+	public List<ListaDeDesejos> getListaDeDesejos() {
+		return listasDeDesejos;
 	}
 
-	public void setListaDeDesejos(ListaDeDesejos listaDeDesejos) {
-		this.listaDeDesejos = listaDeDesejos;
+	public void setListaDeDesejos(List<ListaDeDesejos> listaDeDesejos) {
+		this.listasDeDesejos = listaDeDesejos;
 	}
 
-	public Iterable<Produto> getProdutos() {
-		// TODO Auto-generated method stub
-		return null;
+	
 	}
 	
 	
 		
-	}
+	
 	
 

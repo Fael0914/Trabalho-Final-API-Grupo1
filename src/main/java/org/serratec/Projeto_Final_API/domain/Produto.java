@@ -41,7 +41,7 @@ public class Produto {
     
 
     @ManyToMany(mappedBy = "produtos")
-    @JsonIgnoreProperties("produtos")
+
     private List<ListaDeDesejos> listasDeDesejos = new ArrayList<>();
 
     // Getters e Setters

@@ -1,7 +1,5 @@
 package org.serratec.Projeto_Final_API.service;
 
-
-
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -12,30 +10,38 @@ import org.serratec.Projeto_Final_API.domain.Produto;
 import org.serratec.Projeto_Final_API.dto.ListaDeDesejosDTO;
 import org.serratec.Projeto_Final_API.repository.ClienteRepository;
 import org.serratec.Projeto_Final_API.repository.ListaDeDesejosRepository;
+import org.serratec.Projeto_Final_API.repository.ProdutoRepository; // Adicionado
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional; // Adicionado
 
 @Service
 public class ListaDeDesejosService {
 
     @Autowired
     private ListaDeDesejosRepository listaDeDesejosRepository;
+    
     @Autowired
     private ClienteRepository clienteRepository;
+    
+    @Autowired // NOVO: Injeção do ProdutoRepository
+    private ProdutoRepository produtoRepository; 
 
     // Retorna todos os produtos de uma lista específica
     public List<Produto> pesquisaPorProdutoNaListaDeDesejos(long idLista) {
         ListaDeDesejos lista = listaDeDesejosRepository.findById(idLista)
-                .orElseThrow(() -> new RuntimeException("Lista de desejos não encontrada"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Lista de desejos não encontrada"));
         return lista.getProdutos();
     }
 
     // Retorna produtos filtrados por nome dentro de uma lista
     public List<Produto> pesquisaPorIdDeProdutoNaListaDeDesejos(long idLista, String nome) {
         ListaDeDesejos lista = listaDeDesejosRepository.findById(idLista)
-                .orElseThrow(() -> new RuntimeException("Lista de desejos não encontrada"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Lista de desejos não encontrada"));
 
         if (nome == null || nome.isBlank()) {
             // Se o nome for vazio, retorna todos os produtos (pode ajustar conforme necessidade)
@@ -50,9 +56,11 @@ public class ListaDeDesejosService {
     }
 
     // Remove produto da lista de desejos
+    @Transactional
     public String removeProdutoListaDeDesejo(long idProduto, long idLista) {
         ListaDeDesejos lista = listaDeDesejosRepository.findById(idLista)
-                .orElseThrow(() -> new RuntimeException("Lista de desejos não encontrada"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Lista de desejos não encontrada"));
 
         boolean removed = lista.getProdutos().removeIf(p -> {
             // comparar IDs com equals para evitar problemas com tipos primitivos/Long
@@ -68,46 +76,65 @@ public class ListaDeDesejosService {
         }
     }
 
-public ListaDeDesejos salvarLista(ListaDeDesejosDTO listaDto) {
+   
+    @Transactional
+    public ListaDeDesejos adicionaProdutoNaLista(Long idLista, Long idProduto) {
         
-      
+        // 1. Busca a Lista de Desejos
+        ListaDeDesejos lista = listaDeDesejosRepository.findById(idLista)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Lista de desejos não encontrada com ID: " + idLista));
+
+        // 2. Busca o Produto
+        Produto produto = produtoRepository.findById(idProduto)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Produto não encontrado com ID: " + idProduto));
+
+        // 3. Verifica se o produto já está na lista
+        if (lista.getProdutos().stream().anyMatch(p -> p.getId().equals(idProduto))) {
+             throw new ResponseStatusException(
+                HttpStatus.CONFLICT, "Produto ID " + idProduto + " já está na lista ID " + idLista);
+        }
+
+        // 4. Adiciona o produto na lista
+        lista.getProdutos().add(produto);
+        
+        // 5. Salva a lista (e atualiza a tabela de junção automaticamente)
+        return listaDeDesejosRepository.save(lista);
+    }
+    
+    public ListaDeDesejos salvarLista(ListaDeDesejosDTO listaDto) {
+        
         Cliente cliente = clienteRepository.findById(listaDto.getClienteId())
             .orElseThrow(() -> new ResponseStatusException(
                 HttpStatus.NOT_FOUND, "Cliente não encontrado com o ID: " + listaDto.getClienteId()));
         
-      
+     
         ListaDeDesejos novaLista = new ListaDeDesejos();
         novaLista.setNome(listaDto.getNome());
-        novaLista.setCliente(cliente); 
+        novaLista.setCliente(cliente);    
         
-       
         return listaDeDesejosRepository.save(novaLista);
-}
-
-public void deletarListaPorId(Long id) {
-    Optional<ListaDeDesejos> listaOpt = listaDeDesejosRepository.findById(id);
-
-    if (listaOpt.isEmpty()) {
-        throw new RuntimeException("Lista de desejos não encontrada.");
     }
 
-    ListaDeDesejos lista = listaOpt.get();
+    public void deletarListaPorId(Long id) {
+        Optional<ListaDeDesejos> listaOpt = listaDeDesejosRepository.findById(id);
 
-    // Remove a lista das associações com os produtos
-    lista.getProdutos().forEach(produto -> produto.getListasDeDesejos().remove(lista));
+        if (listaOpt.isEmpty()) {
+            throw new RuntimeException("Lista de desejos não encontrada.");
+        }
 
-    // Limpa a lista de produtos da lista de desejos
-    lista.getProdutos().clear();
+        ListaDeDesejos lista = listaOpt.get();
 
-    // Remove referência no cliente, se houver
-    if (lista.getCliente() != null) {
-        lista.getCliente().setListaDeDesejos(null);
-        lista.setCliente(null);
+      
+        lista.getProdutos().forEach(produto -> produto.getListasDeDesejos().remove(lista));
+
+     
+        lista.getProdutos().clear();
+
+       
+
+     
+        listaDeDesejosRepository.delete(lista);
     }
-
-    // Agora é seguro deletar
-    listaDeDesejosRepository.delete(lista);
-}
-
-	
 }

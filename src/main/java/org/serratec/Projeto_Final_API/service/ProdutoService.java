@@ -75,6 +75,7 @@ public class ProdutoService {
         Produto produto = new Produto();
         
         produto.setUrl(produtoRequestDTO.getUrl());
+     
         produto.setNome(produtoRequestDTO.getNome());
         produto.setPreco(produtoRequestDTO.getPreco());
         if (produtoRequestDTO.getDescricao() != null) {

@@ -5,7 +5,8 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-import jakarta.persistence.Column; 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -51,11 +52,11 @@ public class Produto {
     @JsonIgnoreProperties("produtos")
     private Categoria categoria;
     
+    
     // FIM DA COMBINAÇÃO DAS ALTERAÇÕES
     
 
-    @OneToOne
-    @JoinColumn(name = "foto_id")
+    @OneToOne(mappedBy = "produto", cascade = CascadeType.ALL)
     @JsonIgnoreProperties("produto")
     private Foto foto;
     

@@ -70,12 +70,8 @@ public class ProdutoService {
         if (categoriaOpt.isEmpty()) {
             throw new NotFoundException("Categoria não encontrada com ID: " + produtoRequestDTO.getIdCategoria());
         }
-    
-        
-        Produto produto = new Produto();
-        
-        produto.setUrl(produtoRequestDTO.getUrl());
-     
+        Produto produto = new Produto();  
+        produto.setUrl(produtoRequestDTO.getUrl());   
         produto.setNome(produtoRequestDTO.getNome());
         produto.setPreco(produtoRequestDTO.getPreco());
         if (produtoRequestDTO.getDescricao() != null) {
@@ -84,7 +80,10 @@ public class ProdutoService {
         produto.setCategoria(categoriaOpt.get());
         produto.setQuantidadeEstoque(produtoRequestDTO.getQuantidadeEstoque() == null ? 0 : produtoRequestDTO.getQuantidadeEstoque());
         produto = produtoRepository.save(produto);
-        fotoService.inserir(produto, file);  
+        
+        if (file != null && !file.isEmpty()) {
+            fotoService.inserir(produto, file);
+        }
         
         URI uri = ServletUriComponentsBuilder
 				.fromCurrentRequest()

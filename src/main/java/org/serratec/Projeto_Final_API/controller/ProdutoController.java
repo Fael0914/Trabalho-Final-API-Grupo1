@@ -52,12 +52,21 @@ public class ProdutoController {
 	@Transactional
     @PostMapping(consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
     public ResponseEntity<ProdutoResponseDTO> salvar(@RequestPart ("produto") @Valid ProdutoRequestDTO produtoRequestDTO,
-    		@RequestPart ("file") MultipartFile file) throws IOException  {
+    		@RequestPart (value = "foto", required = false) MultipartFile file) throws IOException  {// nao é mais obrigatprio mandar foto pq o required esta falso, mas precisa mandar pelo formData
         // Se a validação falhar, o @ControllerAdvice tratará o erro
         // e este código nem será executado.
         ProdutoResponseDTO produtoSalvo = produtoService.salvar(produtoRequestDTO, file);
         return ResponseEntity.ok(produtoSalvo);
     }
+	
+	
+	@PutMapping(value = "/{id}/foto", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	public ResponseEntity<Void> atualizarFoto(@PathVariable Long id,
+	                                          @RequestPart("foto") MultipartFile file) throws IOException {
+	    fotoService.atualizar(id, file);
+	    return ResponseEntity.noContent().build();
+	}
+
 
     @PostMapping("/semFoto")
     public ResponseEntity<ProdutoResponseDTO> salvarSemFoto(@Valid @RequestBody ProdutoRequestDTO produtoRequestDTO) throws IOException {

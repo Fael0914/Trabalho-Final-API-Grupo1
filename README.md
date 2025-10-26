@@ -14,8 +14,11 @@
   * [ ] Verificações de erros
 
   
+Observações Isabella 
+* [ ] Veificar se é necessário mesmo ter duas classes com anotação controllerAdvice
+
 
 Observações Gabriel
-* [ ] Ajustar métodos do CRUD de Produtos: Ver toda a questão da foto ser obrigatória ou não e se devemos criar os métodos para cada um dos casos.
-* [ ] 
+* [x] Ajustar métodos do CRUD de Produtos: Ver toda a questão da foto ser obrigatória ou não e se devemos criar os métodos para cada um dos casos.
+
 

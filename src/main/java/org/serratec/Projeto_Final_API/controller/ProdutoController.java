@@ -68,11 +68,11 @@ public class ProdutoController {
 	}
 
 
-    @PostMapping("/semFoto")
-    public ResponseEntity<ProdutoResponseDTO> salvarSemFoto(@Valid @RequestBody ProdutoRequestDTO produtoRequestDTO) throws IOException {
-        ProdutoResponseDTO produtoSalvo = produtoService.salvar(produtoRequestDTO, null);
-        return ResponseEntity.ok(produtoSalvo);
-    }
+//    @PostMapping("/semFoto")
+//    public ResponseEntity<ProdutoResponseDTO> salvarSemFoto(@Valid @RequestBody ProdutoRequestDTO produtoRequestDTO) throws IOException {
+//        ProdutoResponseDTO produtoSalvo = produtoService.salvar(produtoRequestDTO, null); nao precisa mais 
+//        return ResponseEntity.ok(produtoSalvo);
+//    }
 
     @PutMapping("/{id}")
     public ResponseEntity<ProdutoResponseDTO> editar(@PathVariable Long id, @RequestBody @Valid ProdutoRequestDTO produtoRequestDTO) {

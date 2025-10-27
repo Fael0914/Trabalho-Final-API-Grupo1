@@ -14,6 +14,8 @@ public class ItemPedidoRequestDTO {
     @NotNull(message = "A quantidade não pode ser nula")
     @Positive(message = "A quantidade deve ser um valor positivo")
     private Integer quantidade;
+    
+    private Double desconto = 0.0;
 
     public Long getIdProduto() {
         return idProduto;
@@ -30,4 +32,14 @@ public class ItemPedidoRequestDTO {
     public void setQuantidade(Integer quantidade) {
         this.quantidade = quantidade;
     }
+
+	public Double getDesconto() {
+		return desconto;
+	}
+
+	public void setDesconto(Double desconto) {
+		this.desconto = desconto;
+	}
+    
+
 }

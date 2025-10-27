@@ -87,6 +87,7 @@ public class PedidoService {
             item.setProduto(produto);
             item.setPedido(pedido);
             item.setValorVenda(produto.getPreco());
+            item.setDesconto(itemDto.getDesconto() != null ? itemDto.getDesconto() : 0.0);
             item.setQuantidade(itemDto.getQuantidade());
             itensEntidade.add(item);
         }

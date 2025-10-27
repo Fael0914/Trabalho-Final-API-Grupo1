@@ -26,8 +26,9 @@ public class Fidelidade {
     }
 
     // Métodos de negócio
-    public void adicionarPontos(Integer valorPedido) {
-        this.pontos += valorPedido / 10; // 1 ponto a cada R$10 gastos
+    public void adicionarPontos(Double valorPedido) {
+       
+    	this.pontos += (int) (valorPedido / 10); // 1 ponto a cada R$10 gastos
         atualizarNivel();
     }
 

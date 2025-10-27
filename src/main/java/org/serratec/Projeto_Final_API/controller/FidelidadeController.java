@@ -23,7 +23,7 @@ public class FidelidadeController {
 
     @Operation(summary = "Adiciona pontos com base no valor do pedido")
     @PutMapping("/adicionar/{clienteId}/{valor}")
-    public Fidelidade adicionarPontos(@PathVariable Long clienteId, @PathVariable Integer valor) {
+    public Fidelidade adicionarPontos(@PathVariable Long clienteId, @PathVariable Double valor) {
         return fidelidadeService.adicionarPontos(clienteId, valor);
     }
 

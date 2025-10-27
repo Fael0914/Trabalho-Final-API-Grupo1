@@ -27,9 +27,6 @@ public class ProdutoRequestDTO {
     private Integer quantidadeEstoque;
 
     private String url;
-    
- 
-
 
 	public String getUrl() {
 		return url;

@@ -23,7 +23,7 @@ public class FidelidadeService {
         return fidelidadeRepository.save(fidelidade);
     }
 
-    public Fidelidade adicionarPontos(Long clienteId, Integer valorPedido) {
+    public Fidelidade adicionarPontos(Long clienteId, Double valorPedido) {
         Fidelidade fidelidade = fidelidadeRepository.findByClienteId(clienteId)
                 .orElseThrow(() -> new RuntimeException("Programa de fidelidade não encontrado para este cliente."));
         fidelidade.adicionarPontos(valorPedido);

@@ -27,9 +27,6 @@ public class CategoriaController {
     @GetMapping("/{id}")
     public ResponseEntity<CategoriaResponseDTO> buscarPorId(@PathVariable Long id) {
         CategoriaResponseDTO categoria = categoriaService.buscarPorId(id);
-        if (categoria == null) {
-            return ResponseEntity.notFound().build();
-        }
         return ResponseEntity.ok(categoria);
     }
 
@@ -40,22 +37,15 @@ public class CategoriaController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CategoriaResponseDTO> atualizar(@PathVariable Long id, @Valid @RequestBody Categoria categoriaAtualizada) {
-        try {
-            CategoriaResponseDTO categoria = categoriaService.atualizar(id, categoriaAtualizada);
-            return ResponseEntity.ok(categoria);
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<CategoriaResponseDTO> atualizar(@PathVariable Long id,
+                                                          @Valid @RequestBody Categoria categoriaAtualizada) {
+        CategoriaResponseDTO categoria = categoriaService.atualizar(id, categoriaAtualizada);
+        return ResponseEntity.ok(categoria);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
-        try {
-            categoriaService.deletar(id);
-            return ResponseEntity.noContent().build();
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+        categoriaService.deletar(id);
+        return ResponseEntity.noContent().build();
     }
 }

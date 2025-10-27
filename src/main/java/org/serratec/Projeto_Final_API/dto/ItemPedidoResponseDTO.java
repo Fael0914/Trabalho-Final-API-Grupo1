@@ -22,7 +22,7 @@ public class ItemPedidoResponseDTO {
 
         this.quantidade = item.getQuantidade();
         this.valorVenda = item.getValorVenda();
-        this.desconto = item.getDesconto();
+        this.desconto = item.getDesconto()!= null ? item.getDesconto() : 0.0;
         this.subtotal = item.getSubtotal();
     }
 

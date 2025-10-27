@@ -2,7 +2,7 @@ package org.serratec.Projeto_Final_API.domain;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-import java.math.BigDecimal;
+
 
 @Entity
 public class ItemPedido {
@@ -24,7 +24,7 @@ public class ItemPedido {
     @Column(name = "valor_venda", nullable = false)
     private Double valorVenda;
 
-    private Double desconto = 0.0;
+    private Double desconto;
 
     public double getSubtotal() {
         double valor = valorVenda != null ? valorVenda : 0.0;
@@ -51,6 +51,6 @@ public class ItemPedido {
     public Double getValorVenda() { return valorVenda; }
     public void setValorVenda(Double valorVenda) { this.valorVenda = valorVenda; }
 
-    public double getDesconto() { return desconto; }
+    public Double getDesconto() { return desconto; }
     public void setDesconto(double desconto) { this.desconto = desconto; }
 }

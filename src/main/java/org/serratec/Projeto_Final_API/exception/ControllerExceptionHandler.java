@@ -85,31 +85,7 @@ public class ControllerExceptionHandler {
                 .body(Map.of("erro", "Erro interno no servidor: " + ex.getMessage()));
     }
 
-    public static class ErrorResposta {
-        private Integer status;
-        private String message;
-        private LocalDateTime timestamp;
-        private List<String> erros;
 
-        public ErrorResposta(Integer status, String message, LocalDateTime timestamp, List<String> erros) {
-            this.status = status;
-            this.message = message;
-            this.timestamp = timestamp;
-            this.erros = erros;
-        }
-
-        public Integer getStatus() { return status; }
-        public String getMessage() { return message; }
-        public LocalDateTime getTimestamp() { return timestamp; }
-        public List<String> getErros() { return erros; }
-    }
-
-    public static class EntityNotFoundException extends RuntimeException {
-       
-		private static final long serialVersionUID = 1L;
-
-		public EntityNotFoundException(String message) {
-            super(message);
-        }
-    }
+   
+    
 }

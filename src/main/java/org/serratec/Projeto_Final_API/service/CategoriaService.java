@@ -1,21 +1,26 @@
 package org.serratec.Projeto_Final_API.service;
 
-import jakarta.transaction.Transactional;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.serratec.Projeto_Final_API.domain.Categoria;
 import org.serratec.Projeto_Final_API.dto.CategoriaResponseDTO;
 import org.serratec.Projeto_Final_API.exception.ControllerExceptionHandler;
 import org.serratec.Projeto_Final_API.repository.CategoriaRepository;
+import org.serratec.Projeto_Final_API.repository.ProdutoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import jakarta.transaction.Transactional;
 
 @Service
 public class CategoriaService {
 
     @Autowired
     private CategoriaRepository categoriaRepository;
+    
+    @Autowired
+    private ProdutoRepository produtoRepository;
 
     public List<CategoriaResponseDTO> listarTodas() {
         return categoriaRepository.findAll()
@@ -54,8 +59,10 @@ public class CategoriaService {
             throw new ControllerExceptionHandler.EntityNotFoundException(
                     "Categoria com ID " + id + " não encontrada para exclusão.");
             
-           
-            
+        }
+        if(produtoRepository.existsByCategoriaId(id)) {
+        	throw new ControllerExceptionHandler.EntityNotFoundException(
+        			"Categoria com o id " + "não pode ser excluida, pois está vinculada a produtos");
         }
         categoriaRepository.deleteById(id);
     }

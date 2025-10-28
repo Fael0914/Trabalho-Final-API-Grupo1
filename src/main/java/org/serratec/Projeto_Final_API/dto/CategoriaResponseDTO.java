@@ -1,6 +1,7 @@
 package org.serratec.Projeto_Final_API.dto;
 
 public class CategoriaResponseDTO {
+	
     private String nome;
 
     public CategoriaResponseDTO(Long id, String nome) {

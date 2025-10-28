@@ -22,11 +22,9 @@ public class CategoriaService {
     @Autowired
     private ProdutoRepository produtoRepository;
 
-    public List<CategoriaResponseDTO> listarTodas() {
-        return categoriaRepository.findAll()
-                .stream()
-                .map(c -> new CategoriaResponseDTO(c.getId(), c.getNome()))
-                .collect(Collectors.toList());
+    public List<Categoria> listarTodas() {
+        return categoriaRepository.findAll();
+                
     }
 
     public CategoriaResponseDTO buscarPorId(Long id) {

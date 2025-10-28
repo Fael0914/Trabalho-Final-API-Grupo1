@@ -19,8 +19,8 @@ public class CategoriaController {
     private CategoriaService categoriaService;
 
     @GetMapping
-    public ResponseEntity<List<CategoriaResponseDTO>> listarTodas() {
-        List<CategoriaResponseDTO> categorias = categoriaService.listarTodas();
+    public ResponseEntity<List<Categoria>> listarTodas() {
+        List<Categoria> categorias = categoriaService.listarTodas();
         return ResponseEntity.ok(categorias);
     }
 

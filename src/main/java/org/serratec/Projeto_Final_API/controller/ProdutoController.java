@@ -66,13 +66,12 @@ public class ProdutoController {
 	    fotoService.atualizar(id, file);
 	    return ResponseEntity.noContent().build();
 	}
-
-
-//    @PostMapping("/semFoto")
-//    public ResponseEntity<ProdutoResponseDTO> salvarSemFoto(@Valid @RequestBody ProdutoRequestDTO produtoRequestDTO) throws IOException {
-//        ProdutoResponseDTO produtoSalvo = produtoService.salvar(produtoRequestDTO, null); nao precisa mais 
-//        return ResponseEntity.ok(produtoSalvo);
-//    }
+	
+	@DeleteMapping("/{id}/foto")
+	  public ResponseEntity<Void> deletar(@PathVariable Long id) {
+        fotoService.deletar(id);
+        return ResponseEntity.noContent().build();
+    }
 
     @PutMapping("/{id}")
     public ResponseEntity<ProdutoResponseDTO> editar(@PathVariable Long id, @RequestBody @Valid ProdutoRequestDTO produtoRequestDTO) {

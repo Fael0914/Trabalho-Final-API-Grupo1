@@ -14,6 +14,7 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -67,16 +68,21 @@ public class ControllerExceptionHandler {
                 .body(Map.of("erro", ex.getMessage()));
     }
 
-    @ExceptionHandler(RuntimeException.class)
-    public ResponseEntity<Map<String, String>> handleRuntime(RuntimeException ex) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(Map.of("erro", ex.getMessage()));
-    }
-
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<Map<String, String>> handleMaxSizeException(MaxUploadSizeExceededException ex) {
         return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE)
                 .body(Map.of("erro", "O arquivo enviado é muito grande."));
+    }
+
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<ErrorResposta> handleNotFoundException(NotFoundException ex) {
+        ErrorResposta erro = new ErrorResposta(
+                HttpStatus.NOT_FOUND.value(), // 404
+                "Recurso não encontrado",
+                LocalDateTime.now(),
+                Collections.singletonList(ex.getMessage())
+        );
+        return new ResponseEntity<>(erro, HttpStatus.NOT_FOUND);
     }
 
     @ExceptionHandler(Exception.class)
@@ -95,6 +101,4 @@ public class ControllerExceptionHandler {
         );
         return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
     }
-   
-    
 }

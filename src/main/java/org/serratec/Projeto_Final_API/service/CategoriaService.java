@@ -11,6 +11,7 @@ import org.serratec.Projeto_Final_API.repository.ProdutoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 
 @Service
@@ -29,7 +30,7 @@ public class CategoriaService {
 
     public CategoriaResponseDTO buscarPorId(Long id) {
         Categoria c = categoriaRepository.findById(id)
-                .orElseThrow(() -> new ControllerExceptionHandler.EntityNotFoundException(
+                .orElseThrow(() -> new EntityNotFoundException(
                         "Categoria com ID " + id + " não encontrada."));
         return new CategoriaResponseDTO(c.getId(), c.getNome());
     }
@@ -41,7 +42,7 @@ public class CategoriaService {
 
     public CategoriaResponseDTO atualizar(Long id, Categoria categoriaAtualizada) {
         Categoria categoriaExistente = categoriaRepository.findById(id)
-                .orElseThrow(() -> new ControllerExceptionHandler.EntityNotFoundException(
+                .orElseThrow(() -> new EntityNotFoundException(
                         "Categoria com ID " + id + " não encontrada."));
 
         categoriaExistente.setNome(categoriaAtualizada.getNome());
@@ -54,12 +55,12 @@ public class CategoriaService {
     @Transactional
     public void deletar(Long id) {
         if (!categoriaRepository.existsById(id)) {
-            throw new ControllerExceptionHandler.EntityNotFoundException(
+            throw new EntityNotFoundException(
                     "Categoria com ID " + id + " não encontrada para exclusão.");
             
         }
         if(produtoRepository.existsByCategoriaId(id)) {
-        	throw new ControllerExceptionHandler.EntityNotFoundException(
+        	throw new EntityNotFoundException(
         			"Categoria com o id " + id + " não pode ser excluida, pois está vinculada a produtos");
         }
         categoriaRepository.deleteById(id);

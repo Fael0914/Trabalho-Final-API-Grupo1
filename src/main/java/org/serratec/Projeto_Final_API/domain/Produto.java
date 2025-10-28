@@ -29,32 +29,22 @@ public class Produto {
 
     private String nome;
 
-    // COMBINAÇÃO DAS ALTERAÇÕES
-    // A anotação @NotBlank foi adicionada pela outra branch
     @NotBlank(message = "Descriçao não pode ser vazio")
     private String descricao;
 
-    // Ambas as branches tinham 'preco', mas a outra branch adicionou @NotNull
     @NotNull(message = "O preço é obrigatório.")
     private Double preco;
 
-    // O campo 'quantidade' foi renomeado para 'quantidadeEstoque' com anotações
     @Column(nullable = false)
     private Integer quantidadeEstoque = 0;
     
-    // O campo 'url' foi adicionado pela outra branch
     @Column
     private String url;
 
-    // As duas branches tinham 'categoria', mas a outra branch usou uma anotação mais completa
     @ManyToOne
     @JoinColumn(name = "categoria_id", nullable = false)
     @JsonIgnoreProperties("produtos")
     private Categoria categoria;
-    
-    
-    // FIM DA COMBINAÇÃO DAS ALTERAÇÕES
-    
 
     @OneToOne(mappedBy = "produto", cascade = CascadeType.ALL)
     @JsonIgnoreProperties("produto")
@@ -63,7 +53,6 @@ public class Produto {
     @ManyToMany(mappedBy = "produtos")
     private List<ListaDeDesejos> listasDeDesejos = new ArrayList<>();
 
-    // Getters e Setters
     public Long getId() {
         return id;
     }
@@ -107,7 +96,6 @@ public class Produto {
         this.listasDeDesejos = listasDeDesejos;
     }
     
-    // GETTER E SETTER DA QUANTIDADE MUDARAM
 	public Integer getQuantidadeEstoque() {
 		return quantidadeEstoque;
 	}
@@ -115,7 +103,6 @@ public class Produto {
 		this.quantidadeEstoque = quantidadeEstoque;
 	}
 
-    // GETTER E SETTER DA URL ADICIONADOS
     public String getUrl() {
         return url;
     }

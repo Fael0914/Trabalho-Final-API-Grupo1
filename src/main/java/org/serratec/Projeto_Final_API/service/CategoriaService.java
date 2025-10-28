@@ -1,14 +1,14 @@
- package org.serratec.Projeto_Final_API.service;
+package org.serratec.Projeto_Final_API.service;
 
 import jakarta.transaction.Transactional;
 import org.serratec.Projeto_Final_API.domain.Categoria;
 import org.serratec.Projeto_Final_API.dto.CategoriaResponseDTO;
+import org.serratec.Projeto_Final_API.exception.ControllerExceptionHandler;
 import org.serratec.Projeto_Final_API.repository.CategoriaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -25,8 +25,10 @@ public class CategoriaService {
     }
 
     public CategoriaResponseDTO buscarPorId(Long id) {
-        Optional<Categoria> categoriaOpt = categoriaRepository.findById(id);
-        return categoriaOpt.map(c -> new CategoriaResponseDTO(c.getId(), c.getNome())).orElse(null);
+        Categoria c = categoriaRepository.findById(id)
+                .orElseThrow(() -> new ControllerExceptionHandler.EntityNotFoundException(
+                        "Categoria com ID " + id + " não encontrada."));
+        return new CategoriaResponseDTO(c.getId(), c.getNome());
     }
 
     public CategoriaResponseDTO salvar(Categoria categoria) {
@@ -36,7 +38,8 @@ public class CategoriaService {
 
     public CategoriaResponseDTO atualizar(Long id, Categoria categoriaAtualizada) {
         Categoria categoriaExistente = categoriaRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Categoria não encontrada!"));
+                .orElseThrow(() -> new ControllerExceptionHandler.EntityNotFoundException(
+                        "Categoria com ID " + id + " não encontrada."));
 
         categoriaExistente.setNome(categoriaAtualizada.getNome());
         categoriaExistente.setDescricao(categoriaAtualizada.getDescricao());
@@ -48,7 +51,8 @@ public class CategoriaService {
     @Transactional
     public void deletar(Long id) {
         if (!categoriaRepository.existsById(id)) {
-            throw new RuntimeException("Categoria não encontrada para exclusão.");
+            throw new ControllerExceptionHandler.EntityNotFoundException(
+                    "Categoria com ID " + id + " não encontrada para exclusão.");
         }
         categoriaRepository.deleteById(id);
     }

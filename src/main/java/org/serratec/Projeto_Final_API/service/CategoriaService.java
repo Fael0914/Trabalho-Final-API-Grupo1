@@ -62,7 +62,7 @@ public class CategoriaService {
         }
         if(produtoRepository.existsByCategoriaId(id)) {
         	throw new ControllerExceptionHandler.EntityNotFoundException(
-        			"Categoria com o id " + id + "não pode ser excluida, pois está vinculada a produtos");
+        			"Categoria com o id " + id + " não pode ser excluida, pois está vinculada a produtos");
         }
         categoriaRepository.deleteById(id);
     }

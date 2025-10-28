@@ -17,43 +17,39 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @ControllerAdvice
 public class ControllerExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
-                                                                  HttpHeaders headers,
-                                                                  HttpStatusCode status,
-                                                                  WebRequest request) {
-        List<String> erros = new ArrayList<>();
-        for (FieldError er : ex.getBindingResult().getFieldErrors()) {
-            erros.add(er.getField() + ": " + er.getDefaultMessage());
-        }
+    public ResponseEntity<ErrorResposta> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
+        List<String> erros = ex.getBindingResult().getFieldErrors().stream()
+                .map(er -> er.getField() + ": " + er.getDefaultMessage())
+                .collect(Collectors.toList());
 
         ErrorResposta errorResposta = new ErrorResposta(
-                status.value(),
+                HttpStatus.BAD_REQUEST.value(),
                 "Existem campos inválidos, confira o preenchimento",
                 LocalDateTime.now(),
                 erros
         );
 
-        return ResponseEntity.status(status).body(errorResposta);
+        return new ResponseEntity<>(errorResposta, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex,
-                                                                  HttpHeaders headers,
-                                                                  HttpStatusCode status,
-                                                                  WebRequest request) {
+    public ResponseEntity<ErrorResposta> handleHttpMessageNotReadable(HttpMessageNotReadableException ex) {
+
+        ex.getMostSpecificCause();
         ErrorResposta erro = new ErrorResposta(
-                status.value(),
-                "JSON inválido ou mal formatado",
+                HttpStatus.BAD_REQUEST.value(),
+                "JSON inválido ou corpo da requisição vazio",
                 LocalDateTime.now(),
                 List.of(ex.getMostSpecificCause().getMessage())
         );
 
-        return ResponseEntity.badRequest().body(erro);
+        return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(EntityNotFoundException.class)
@@ -77,7 +73,7 @@ public class ControllerExceptionHandler {
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<ErrorResposta> handleNotFoundException(NotFoundException ex) {
         ErrorResposta erro = new ErrorResposta(
-                HttpStatus.NOT_FOUND.value(), // 404
+                HttpStatus.NOT_FOUND.value(),
                 "Recurso não encontrado",
                 LocalDateTime.now(),
                 Collections.singletonList(ex.getMessage())
@@ -85,20 +81,25 @@ public class ControllerExceptionHandler {
         return new ResponseEntity<>(erro, HttpStatus.NOT_FOUND);
     }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<Map<String, String>> handleGeneric(Exception ex) {
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(Map.of("erro", "Erro interno no servidor: " + ex.getMessage()));
-    }
-
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<org.serratec.Projeto_Final_API.exception.ErrorResposta> handleBadRequestException(BadRequestException ex) {
-        org.serratec.Projeto_Final_API.exception.ErrorResposta erro = new org.serratec.Projeto_Final_API.exception.ErrorResposta(
+        ErrorResposta erro = new ErrorResposta(
                 HttpStatus.BAD_REQUEST.value(),
-                ex.getMessage(),
+                "Operação não permitida",
                 LocalDateTime.now(),
                 List.of(ex.getMessage())
         );
         return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResposta> handleGeneric(Exception ex) {
+        ErrorResposta erro = new ErrorResposta(
+                HttpStatus.INTERNAL_SERVER_ERROR.value(),
+                "Erro interno no servidor",
+                LocalDateTime.now(),
+                Collections.singletonList("Ocorreu um erro inesperado. Contate o suporte.")
+        );
+        return new ResponseEntity<>(erro, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }

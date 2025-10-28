@@ -72,15 +72,23 @@ public class FotoService {
 	            fotoRepository.save(foto);
 	        } else {
 	            inserir(produto, file);
-	        }
-	    } catch (IOException excecao) {
-	        throw new IOException("Erro ao ler o arquivo. " + excecao.getMessage(), excecao);//erros de I/O (Input/Output) —  problemas ao ler o arquivo da foto.
-	    } catch (Exception excecao) {
+	        
+	    } 
+	    }catch (Exception excecao) {
 	        throw new RuntimeException("Erro ao atualizar a foto do produto: " + excecao.getMessage(), excecao);//Falha no banco de dados
 	    }
 	}
 
-
-	//fazer delete
+	@Transactional
+	public void deletar(Long id) {
+		if (!fotoRepository.existsById(id)) {
+            throw new NotFoundException(
+                    "Foto com ID " + id + " não encontrada para exclusão.");
+            
+        } 
+		
+		fotoRepository.deleteById(id);
+		
+	}
 
 }

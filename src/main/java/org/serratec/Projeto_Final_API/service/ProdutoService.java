@@ -192,10 +192,6 @@ public class ProdutoService {
 
 	        return produto;
 	    }
-	
-	
-	
-	
 
     @Transactional
     public Integer consultarEstoque(Long id) {

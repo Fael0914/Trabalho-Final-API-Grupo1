@@ -8,14 +8,17 @@ import org.serratec.Projeto_Final_API.domain.Cliente;
 import org.serratec.Projeto_Final_API.domain.ListaDeDesejos;
 import org.serratec.Projeto_Final_API.domain.Produto;
 import org.serratec.Projeto_Final_API.dto.ListaDeDesejosDTO;
+import org.serratec.Projeto_Final_API.dto.ListaDeDesejosResponseDTO;
+import org.serratec.Projeto_Final_API.dto.ProdutoResponseDTO;
+import org.serratec.Projeto_Final_API.dto.ProdutoResumoDTO;
 import org.serratec.Projeto_Final_API.repository.ClienteRepository;
 import org.serratec.Projeto_Final_API.repository.ListaDeDesejosRepository;
 import org.serratec.Projeto_Final_API.repository.ProdutoRepository; // Adicionado
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.transaction.annotation.Transactional; // Adicionado
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class ListaDeDesejosService {
@@ -30,30 +33,30 @@ public class ListaDeDesejosService {
     private ProdutoRepository produtoRepository; 
 
     // Retorna todos os produtos de uma lista específica
-    public List<Produto> pesquisaPorProdutoNaListaDeDesejos(long idLista) {
+    public List<ProdutoResumoDTO> pesquisaPorProdutoNaListaDeDesejos(long idLista) {
         ListaDeDesejos lista = listaDeDesejosRepository.findById(idLista)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Lista de desejos não encontrada"));
-        return lista.getProdutos();
+        
+        return lista.getProdutos().stream()
+        		.map(ProdutoResumoDTO::new)
+        		.collect(Collectors.toList());
     }
 
-    // Retorna produtos filtrados por nome dentro de uma lista
-    public List<Produto> pesquisaPorIdDeProdutoNaListaDeDesejos(long idLista, String nome) {
+    public List<ProdutoResumoDTO> pesquisaPorIdDeProdutoNaListaDeDesejos(long idLista, String nome) {
         ListaDeDesejos lista = listaDeDesejosRepository.findById(idLista)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Lista de desejos não encontrada"));
 
-        if (nome == null || nome.isBlank()) {
-            // Se o nome for vazio, retorna todos os produtos (pode ajustar conforme necessidade)
-            return lista.getProdutos();
-        }
-
-        String termo = nome.toLowerCase().trim();
+        String termo = (nome == null ? "" : nome.toLowerCase().trim());
 
         return lista.getProdutos().stream()
                 .filter(p -> p.getNome() != null && p.getNome().toLowerCase().contains(termo))
+                .map(ProdutoResumoDTO::new)
                 .collect(Collectors.toList());
     }
+
+    
 
     // Remove produto da lista de desejos
     @Transactional
@@ -96,8 +99,8 @@ public class ListaDeDesejosService {
                 HttpStatus.CONFLICT, "Produto ID " + idProduto + " já está na lista ID " + idLista);
         }
 
-        // 4. Adiciona o produto na lista
         lista.getProdutos().add(produto);
+
         
         // 5. Salva a lista (e atualiza a tabela de junção automaticamente)
         return listaDeDesejosRepository.save(lista);
@@ -130,11 +133,27 @@ public class ListaDeDesejosService {
         lista.getProdutos().forEach(produto -> produto.getListasDeDesejos().remove(lista));
 
      
-        lista.getProdutos().clear();
-
-       
+        lista.getProdutos().clear();       
 
      
         listaDeDesejosRepository.delete(lista);
     }
-}
+    
+
+    public ListaDeDesejosResponseDTO toResponseDTO(ListaDeDesejos lista) {
+        return new ListaDeDesejosResponseDTO(lista);
+    }
+
+    
+
+	public List<ListaDeDesejosResponseDTO> findAll() {
+		
+		return listaDeDesejosRepository.findAll().stream()
+                .map(ListaDeDesejosResponseDTO::new)
+                .collect(Collectors.toList());
+	}
+
+        
+    }
+    
+

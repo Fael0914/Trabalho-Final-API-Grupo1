@@ -3,6 +3,8 @@ package org.serratec.Projeto_Final_API.domain;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.serratec.Projeto_Final_API.dto.ProdutoResponseDTO;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.Entity;
@@ -41,6 +43,12 @@ public class ListaDeDesejos {
     @JsonIgnoreProperties({"listasDeDesejos", "categoria"})
     private List<Produto> produtos = new ArrayList<>();
 
+    public ListaDeDesejos() {}
+
+    public ListaDeDesejos(String nomeListaDesejos, Cliente cliente) {
+        this.nome = nomeListaDesejos;
+        this.cliente = cliente;
+    }
     public long getId() {
         return id;
     }

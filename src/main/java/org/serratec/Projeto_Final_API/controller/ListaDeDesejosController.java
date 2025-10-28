@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.serratec.Projeto_Final_API.domain.ListaDeDesejos;
 import org.serratec.Projeto_Final_API.dto.ListaDeDesejosDTO;
+import org.serratec.Projeto_Final_API.dto.ListaDeDesejosResponseDTO;
 import org.serratec.Projeto_Final_API.repository.ListaDeDesejosRepository;
 import org.serratec.Projeto_Final_API.service.ListaDeDesejosService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,24 +38,26 @@ public class ListaDeDesejosController {
 
     //  Listar todas as listas
     @GetMapping
-    public ResponseEntity<List<ListaDeDesejos>> listarTodas() {
-        return ResponseEntity.ok(repository.findAll());
+    public ResponseEntity<List<ListaDeDesejosResponseDTO>> listarTodas() {
+        return ResponseEntity.ok(service.findAll());
     }
 
-    //  Buscar lista por ID
     @GetMapping("/{id}")
-    public ResponseEntity<ListaDeDesejos> buscarPorId(@PathVariable long id) {
+    public ResponseEntity<ListaDeDesejosResponseDTO> buscarPorId(@PathVariable long id) {
         return repository.findById(id)
-                .map(ResponseEntity::ok)
+                .map(lista -> ResponseEntity.ok(service.toResponseDTO(lista)))
                 .orElse(ResponseEntity.notFound().build());
     }
 
+
     //  Criar nova lista de desejos
     @PostMapping
-    public ResponseEntity<ListaDeDesejos> criar(@Valid @RequestBody ListaDeDesejosDTO listaDto) {
+    public ResponseEntity<ListaDeDesejosResponseDTO> criar(@Valid @RequestBody ListaDeDesejosDTO listaDto) {
         ListaDeDesejos listaSalva = service.salvarLista(listaDto); 
-        return ResponseEntity.status(HttpStatus.CREATED).body(listaSalva);
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.toResponseDTO(listaSalva));
     }
+
+    
 
     // Atualizar uma lista existente
     @PutMapping("/{id}")

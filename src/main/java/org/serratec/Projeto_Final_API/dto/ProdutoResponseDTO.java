@@ -1,5 +1,8 @@
 package org.serratec.Projeto_Final_API.dto;
 
+import java.util.List;
+
+import org.serratec.Projeto_Final_API.domain.Foto;
 import org.serratec.Projeto_Final_API.domain.Produto;
 
 public class ProdutoResponseDTO {
@@ -10,6 +13,7 @@ public class ProdutoResponseDTO {
     private String url;
     private CategoriaResponseDTO categoria;
     private Integer quantidadeEstoque;
+    private Foto foto;
 
 
     public ProdutoResponseDTO(Produto produto) {
@@ -86,5 +90,28 @@ public class ProdutoResponseDTO {
     public void setQuantidadeEstoque(Integer quantidadeEstoque) {
         this.quantidadeEstoque = quantidadeEstoque;
     }
+
+	public void setIdProduto(Long id2) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void setCategoria(Object categoria2) {
+	this.categoria = categoria;
+		
+	}
+
+	public Foto getFoto() {
+		return foto;
+	}
+
+	public void setFoto(Foto foto) {
+		this.foto = foto;
+	}
+
+	public List<Produto> getListasDeDesejos() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }

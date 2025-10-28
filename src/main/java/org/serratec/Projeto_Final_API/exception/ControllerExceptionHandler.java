@@ -85,7 +85,16 @@ public class ControllerExceptionHandler {
                 .body(Map.of("erro", "Erro interno no servidor: " + ex.getMessage()));
     }
 
-
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<org.serratec.Projeto_Final_API.exception.ErrorResposta> handleBadRequestException(BadRequestException ex) {
+        org.serratec.Projeto_Final_API.exception.ErrorResposta erro = new org.serratec.Projeto_Final_API.exception.ErrorResposta(
+                HttpStatus.BAD_REQUEST.value(),
+                ex.getMessage(),
+                LocalDateTime.now(),
+                List.of(ex.getMessage())
+        );
+        return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
+    }
    
     
 }

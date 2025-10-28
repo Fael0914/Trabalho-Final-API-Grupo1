@@ -1,6 +1,6 @@
 package org.serratec.Projeto_Final_API.dto;
 
-import org.serratec.Projeto_Final_API.domain.Foto;
+
 import org.serratec.Projeto_Final_API.domain.Produto;
 
 public class ProdutoResumoDTO {
@@ -8,7 +8,7 @@ public class ProdutoResumoDTO {
     private Long idProduto;
     private String nomeProduto;
     private Double preco;
-    private Foto foto;
+    private String url;
 
     public ProdutoResumoDTO() {}
 
@@ -16,7 +16,7 @@ public class ProdutoResumoDTO {
         this.idProduto = produto.getId();
         this.nomeProduto = produto.getNome();
         this.preco = produto.getPreco();
-        this.foto = produto.getFoto();
+        this.url = produto.getUrl();
     }
 
     public Long getIdProduto() {
@@ -43,11 +43,11 @@ public class ProdutoResumoDTO {
         this.preco = preco;
     }
 
-    public Foto getFoto() {
-        return foto;
-    }
+	public String getUrl() {
+		return url;
+	}
 
-    public void setFoto(Foto foto) {
-        this.foto = foto;
-    }
+	public void setUrl(String url) {
+		this.url = url;
+	}
 }

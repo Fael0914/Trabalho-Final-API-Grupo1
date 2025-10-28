@@ -53,6 +53,9 @@ public class CategoriaService {
         if (!categoriaRepository.existsById(id)) {
             throw new ControllerExceptionHandler.EntityNotFoundException(
                     "Categoria com ID " + id + " não encontrada para exclusão.");
+            
+           
+            
         }
         categoriaRepository.deleteById(id);
     }

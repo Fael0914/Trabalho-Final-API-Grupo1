@@ -81,6 +81,6 @@ public class FotoService {
 	}
 
 
-	
+	//fazer delete
 
 }

@@ -123,6 +123,15 @@ public class ProdutoService {
         return produtoResponseDTO;
     }
 
+    @Transactional
+    public void deletar(Long id) {
+        Produto produto = produtoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Produto não encontrado com ID: " + id));
+
+        fotoService.deletarPorIdProduto(id);
+        produtoRepository.delete(produto);
+    }
+
 //  Debita uma quantidade do estoque de um produto.
 //  Usado internamente pelo PedidoService.
     @Transactional

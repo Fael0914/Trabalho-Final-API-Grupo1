@@ -1,5 +1,6 @@
 package org.serratec.Projeto_Final_API.exception;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -89,6 +90,19 @@ public class ControllerExceptionHandler {
                 LocalDateTime.now(),
                 List.of(ex.getMessage())
         );
+        return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResposta> handleDataIntegrityViolation(DataIntegrityViolationException ex) {
+
+        ErrorResposta erro = new ErrorResposta(
+                HttpStatus.BAD_REQUEST.value(),
+                "Operação não permitida",
+                LocalDateTime.now(),
+                Collections.singletonList("Não é possível deletar este recurso pois ele está vinculado a outros registros (ex: pedidos, avaliações).")
+        );
+
         return new ResponseEntity<>(erro, HttpStatus.BAD_REQUEST);
     }
 

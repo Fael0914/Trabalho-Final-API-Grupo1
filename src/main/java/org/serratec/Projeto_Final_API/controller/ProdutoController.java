@@ -66,9 +66,15 @@ public class ProdutoController {
 	    fotoService.atualizar(id, file);
 	    return ResponseEntity.noContent().build();
 	}
-	
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+        produtoService.deletar(id);
+        return ResponseEntity.noContent().build();
+    }
+
 	@DeleteMapping("/{id}/foto")
-	  public ResponseEntity<Void> deletar(@PathVariable Long id) {
+	  public ResponseEntity<Void> deletarFoto(@PathVariable Long id) {
         fotoService.deletar(id);
         return ResponseEntity.noContent().build();
     }

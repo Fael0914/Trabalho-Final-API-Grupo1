@@ -11,4 +11,6 @@ import org.springframework.stereotype.Repository;
 public interface FotoRepository extends JpaRepository<Foto, Long>{
 
 	public Optional<Foto> findByProduto(Produto produto);
+    boolean existsByProdutoId(Long produtoId);
+    void deleteByProdutoId(Long produtoId);
 }

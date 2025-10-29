@@ -91,4 +91,11 @@ public class FotoService {
 		
 	}
 
+    @Transactional
+    public void deletarPorIdProduto(Long idProduto) {
+        if (fotoRepository.existsByProdutoId(idProduto)) {
+            fotoRepository.deleteByProdutoId(idProduto);
+        }
+    }
+
 }
